@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "migrate": "node src/data/migrate.js"
+    "migrate": "node src/data/migrate.js",
+    "sql": "node src/data/generar-sql.js"
   },
   "dependencies": {
     "body-parser": "^2.2.0",

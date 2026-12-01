@@ -42,7 +42,7 @@ y la cadena de conexión **nunca** se sube al repositorio.
 4. `npm run dev` → API en `http://localhost:3005`.
 5. Prueba con los archivos de `src/tests/` (extensión REST Client de VS Code).
 
-> En una PC de la universidad, si no conecta: abre Neon → SQL Editor, pega `sql/inserts.sql` y ejecuta **Run** (se genera con `npm run sql`).
+> En una PC de la universidad, si no conecta: abre Neon → SQL Editor, pega `sql/inserts.sql` y ejecuta **Run**.
 
 ## Despliegue en Vercel
 
@@ -52,9 +52,29 @@ y la cadena de conexión **nunca** se sube al repositorio.
 
 ## Endpoints
 
+### HU-1 — Cuenta y acceso
+
+| Verbo | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| POST | `/usuarios` | Registro de participante (autor, revisor o ambos) | 201 · 400 · 409 |
+| POST | `/usuarios/login` | Inicio de sesión (bloqueo temporal tras 5 intentos) | 200 · 400 · 401 · 403 · 429 |
+| GET | `/usuarios?rol=revisor` | Listado de usuarios con sus líneas de interés | 200 |
+| GET | `/usuarios/existe?correo=` | ¿El correo ya está registrado? | 200 |
+| GET | `/usuarios/:id` | Datos de la cuenta | 200 · 404 |
+| PUT | `/usuarios/:id` | Editar cuenta y líneas de interés | 200 · 400 · 404 |
+| PATCH | `/usuarios/:id/contrasena` | Cambio de contraseña | 200 · 400 · 404 |
+| GET | `/invitaciones/:codigo` | Validar invitación del comité | 200 · 404 · 409 · 410 |
+| POST | `/invitaciones/:codigo/registro` | Registro del comité por invitación | 201 · 400 · 409 |
+| POST | `/recuperacion` | Generar enlace de recuperación | 200 |
+| GET | `/recuperacion/:token` | Verificar enlace | 200 · 404 |
+| PUT | `/recuperacion/:token` | Guardar nueva contraseña | 200 · 400 · 404 |
+
+Errores: `{ "success": false, "codigo": "CORREO_DUPLICADO", "message": "…", "errores": { campo: mensaje } }`
+
+### HU-2 a HU-6
 _Cada integrante agrega aquí la tabla de sus endpoints._
 
-## Cómo agregar tu historia
+## Cómo agregar tu historia (HU-2 a HU-6)
 
 1. `git checkout main && git pull` y crea tu rama: `git checkout -b hu-X-nombre`.
 2. **Modelos**: un archivo por entidad en `src/models/` (con `tableName`), e impórtalos en `relaciones.js` con sus `hasMany` / `belongsTo`.
