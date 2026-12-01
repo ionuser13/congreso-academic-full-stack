@@ -1,0 +1,26 @@
+{
+  "name": "congreso-academico-api",
+  "version": "1.0.0",
+  "description": "API REST del Congreso Académico Estudiantil (Node.js + Express + Sequelize + PostgreSQL)",
+  "license": "ISC",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "migrate": "node src/data/migrate.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
