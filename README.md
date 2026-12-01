@@ -71,7 +71,7 @@ Orden de integración: HU-1 → HU-2 → HU-3 → HU-4 → HU-5 → HU-6.
 | Historia | Integrante |
 |---|---|
 | HU-1 — Cuenta y acceso | Alexis Matos Abisrror |
-| HU-2 — Configuración de la edición | Adriano (completar apellidos) |
+| HU-2 — Configuración de la edición | Adriano Fernando Madrid Ibarra |
 | HU-3 — Envío de trabajos | John (completar apellidos) |
 | HU-4 — Asignación de revisiones | Mathias (completar apellidos) |
 | HU-5 — Revisión y dictamen | Leonel (completar apellidos) |
