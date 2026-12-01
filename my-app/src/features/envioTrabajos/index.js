@@ -1,1 +1,0 @@
-export { rutasEnvioTrabajos } from './rutasEnvioTrabajos';

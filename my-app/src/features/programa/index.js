@@ -1,1 +1,0 @@
-export { rutasPrograma } from './rutasPrograma';
