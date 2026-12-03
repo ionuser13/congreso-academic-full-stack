@@ -1,19 +1,65 @@
 import sequelize from "../config/database.js"
+import 'dotenv/config';
 import '../models/relaciones.js'
+import Edicion from '../models/Edicion.js'
+import EjeTematico from '../models/EjeTematico.js';
+import TipoTrabajo from '../models/TipoTrabajo.js';
+import FechaLimite from '../models/FechaLimite.js';
+import CriterioEvaluacion from '../models/CriterioEvaluacion.js';
 
-// Crea las tablas y carga los datos semilla de la primera entrega.
-// Cada integrante agrega aquí sus bulkCreate, en orden de dependencias
-// (HU-1 → HU-2 → HU-3 → HU-4 → HU-5 → HU-6).
+import {
+  edicionInicial,
+  ejesTematicosIniciales,
+  tiposTrabajoIniciales,
+  fechasLimiteIniciales,
+  criteriosEvaluacionIniciales,
+} from './semilla/edicionSemilla.js';
 
 async function migrate() {
-  try {
-    await sequelize.sync({ force: true })
+  // 1. Iniciamos la transacción
+  const t = await sequelize.transaction();
 
-    console.log('Migracion terminada!')
+  try {
+    await sequelize.authenticate();
+    
+    // 2. Pasamos la transacción en cada operación
+    await sequelize.sync({ force: true, transaction: t });
+
+    const edicionCreada = await Edicion.create(edicionInicial, { transaction: t });
+    const edicionId = edicionCreada.id;
+
+    await EjeTematico.bulkCreate(
+      ejesTematicosIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    await TipoTrabajo.bulkCreate(
+      tiposTrabajoIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    await FechaLimite.bulkCreate(
+      fechasLimiteIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    await CriterioEvaluacion.bulkCreate(
+      criteriosEvaluacionIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    // 3. Si todo sale bien, confirmamos los cambios
+    await t.commit();
+    console.log('Migración terminada con éxito!');
   } catch (error) {
-    console.log(error)
+    // 4. Si algo falla, deshacemos todos los cambios
+    await t.rollback();
+    console.error('Error en la migración:', error);
+    
+    // 5. Le decimos a la terminal que el proceso falló
+    process.exitCode = 1;
   } finally {
-    await sequelize.close()
+    await sequelize.close();
   }
 }
 
