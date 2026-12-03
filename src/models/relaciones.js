@@ -13,6 +13,9 @@ import LineaInteres from './lineaInteres.js';
 import InvitacionComite from './invitacionComite.js';
 import TokenRecuperacion from './tokenRecuperacion.js';
 
+import Trabajo from './Trabajo.js';
+import Coautor from './Coautor.js';
+
 // ----------- HU-2 — Configuración de la edición -----------
 Edicion.hasMany(EjeTematico, {
   foreignKey: 'edicionId',
@@ -68,6 +71,26 @@ TokenRecuperacion.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 EjeTematico.hasMany(LineaInteres, { foreignKey: 'ejeId' });
 LineaInteres.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
 
+//--HU-3: Envío de trabajos
+Edicion.hasMany(Trabajo, { foreignKey: { name: 'edicionId', allowNull: false }, onDelete: 'RESTRICT' });
+Trabajo.belongsTo(Edicion, { foreignKey: { name: 'edicionId', allowNull: false } });
+
+Usuario.hasMany(Trabajo, { as: 'trabajos', foreignKey: { name: 'autorPrincipalId', allowNull: false }, onDelete: 'RESTRICT' });
+Trabajo.belongsTo(Usuario, { as: 'autorPrincipal', foreignKey: { name: 'autorPrincipalId', allowNull: false } });
+
+TipoTrabajo.hasMany(Trabajo, { foreignKey: 'tipoId' });
+Trabajo.belongsTo(TipoTrabajo, { foreignKey: 'tipoId' });
+
+EjeTematico.hasMany(Trabajo, { foreignKey: 'ejeId' });
+Trabajo.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
+
+Trabajo.hasMany(Coautor, { as: 'coautores', foreignKey: { name: 'trabajoId', allowNull: false }, onDelete: 'CASCADE' });
+Coautor.belongsTo(Trabajo, { foreignKey: { name: 'trabajoId', allowNull: false } });
+
+Usuario.hasMany(Coautor, { foreignKey: 'usuarioId' });
+Coautor.belongsTo(Usuario, { foreignKey: 'usuarioId' });
+
+
 export {
   Edicion,
   EjeTematico,
@@ -78,4 +101,6 @@ export {
   LineaInteres,
   InvitacionComite,
   TokenRecuperacion,
+  Trabajo,
+  Coautor,
 };
