@@ -1,0 +1,89 @@
+### HU-1 — Cuenta y acceso · Usuarios
+### Cambia @base por la URL de Vercel para probar el API desplegado.
+@base = http://localhost:3005
+
+### Estado del API
+GET {{base}}/
+
+### Inicio de sesión (autor)
+POST {{base}}/usuarios/login
+Content-Type: application/json
+
+{
+  "correo": "rosa.quispe@aloe.ulima.edu.pe",
+  "contrasena": "Congreso2026"
+}
+
+### Inicio de sesión incorrecto → 401 con intentos restantes
+POST {{base}}/usuarios/login
+Content-Type: application/json
+
+{
+  "correo": "rosa.quispe@aloe.ulima.edu.pe",
+  "contrasena": "incorrecta"
+}
+
+### Cuenta bloqueada por el comité → 403
+POST {{base}}/usuarios/login
+Content-Type: application/json
+
+{
+  "correo": "carla.huaman@aloe.ulima.edu.pe",
+  "contrasena": "Bloqueada2026"
+}
+
+### Registro de participante → 201
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nombres": "Alexis",
+  "apellidos": "Matos Abisrror",
+  "correo": "alexis.matos@aloe.ulima.edu.pe",
+  "contrasena": "Congreso2026",
+  "institucion": "Universidad de Lima",
+  "carrera": "Ingeniería de Sistemas",
+  "codigoAlumno": "20245482",
+  "rol": "autor"
+}
+
+### Registro con datos inválidos → 400 con errores por campo
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nombres": "",
+  "correo": "alguien@gmail.com",
+  "contrasena": "123",
+  "institucion": "Universidad de Lima",
+  "rol": "admin"
+}
+
+### ¿Existe el correo? (validación en vivo del formulario)
+GET {{base}}/usuarios/existe?correo=rosa.quispe@aloe.ulima.edu.pe
+
+### Listado de revisores con sus líneas de interés (lo usa HU-4)
+GET {{base}}/usuarios?rol=revisor
+
+### Mi cuenta
+GET {{base}}/usuarios/2
+
+### Editar Mi cuenta (revisor: incluye líneas de interés)
+PUT {{base}}/usuarios/2
+Content-Type: application/json
+
+{
+  "nombres": "Luis Fernando",
+  "apellidos": "Ramírez Cárdenas",
+  "institucion": "Universidad de Lima",
+  "lineasInteres": [101, 102, 104]
+}
+
+### Cambio de contraseña
+PATCH {{base}}/usuarios/1/contrasena
+Content-Type: application/json
+
+{
+  "actual": "Congreso2026",
+  "nueva": "Congreso2027"
+}

@@ -1,0 +1,23 @@
+### HU-1 — Registro del comité por invitación
+@base = http://localhost:3005
+
+### Invitación válida
+GET {{base}}/invitaciones/COM-2026-A7K2
+
+### Invitación vencida → 410
+GET {{base}}/invitaciones/COM-2026-X1V0
+
+### Invitación inexistente → 404
+GET {{base}}/invitaciones/COM-0000-NADA
+
+### Registro del comité (el correo sale de la invitación) → 201
+### Nota: COM-2026-A7K2 apunta a un correo que ya existe → 409.
+POST {{base}}/invitaciones/COM-2026-A7K2/registro
+Content-Type: application/json
+
+{
+  "nombres": "Carmen",
+  "apellidos": "Effio Vargas",
+  "institucion": "Universidad de Lima",
+  "contrasena": "Comite2026"
+}
