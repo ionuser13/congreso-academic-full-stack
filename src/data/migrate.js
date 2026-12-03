@@ -48,6 +48,12 @@ async function migrate() {
       { transaction: t }
     );
 
+    // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
+    await sequelize.query(`SELECT setval(pg_get_serial_sequence('ediciones', 'id'), COALESCE(MAX(id), 1)) FROM ediciones;`, { transaction: t });
+    await sequelize.query(`SELECT setval(pg_get_serial_sequence('ejes_tematicos', 'id'), COALESCE(MAX(id), 1)) FROM ejes_tematicos;`, { transaction: t });
+    await sequelize.query(`SELECT setval(pg_get_serial_sequence('tipos_trabajo', 'id'), COALESCE(MAX(id), 1)) FROM tipos_trabajo;`, { transaction: t });
+    await sequelize.query(`SELECT setval(pg_get_serial_sequence('criterios_evaluacion', 'id'), COALESCE(MAX(id), 1)) FROM criterios_evaluacion;`, { transaction: t });
+
     // 3. Si todo sale bien, confirmamos los cambios
     await t.commit();
     console.log('Migración terminada con éxito!');
