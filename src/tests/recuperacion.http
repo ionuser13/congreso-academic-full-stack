@@ -1,0 +1,21 @@
+### HU-1 — Recuperación de contraseña
+@base = http://localhost:3005
+
+### 1. Solicitar el enlace (responde igual exista o no el correo)
+POST {{base}}/recuperacion
+Content-Type: application/json
+
+{
+  "correo": "diego.chavez@aloe.ulima.edu.pe"
+}
+
+### 2. Verificar el enlace: reemplaza TOKEN por el que devolvió el paso 1
+GET {{base}}/recuperacion/TOKEN
+
+### 3. Guardar la nueva contraseña
+PUT {{base}}/recuperacion/TOKEN
+Content-Type: application/json
+
+{
+  "contrasena": "Recupera2026"
+}
