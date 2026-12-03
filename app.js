@@ -8,6 +8,10 @@ import usuariosRouter from './src/routes/usuarios.routes.js'
 import invitacionesRouter from './src/routes/invitaciones.routes.js'
 import recuperacionRouter from './src/routes/recuperacion.routes.js'
 
+// HU-5 — Revisión y dictamen
+import evaluacionesRouter from './src/routes/evaluaciones.routes.js'
+import decisionesRouter from './src/routes/decisiones.routes.js'
+
 const app = express();
 app.use(bodyParser.json());
 app.use(cors());
@@ -23,5 +27,11 @@ app.use('/recuperacion', recuperacionRouter);
 
 // HU-2
 app.use('/ediciones', edicionesRouter); // <-- Registramos el router
+
+// HU-5
+app.use('/evaluaciones', evaluacionesRouter);
+app.use('/decisiones', decisionesRouter);
+
+// HU-3, HU-4 y HU-6: cada integrante agrega aquí su router.
 
 export default app;
