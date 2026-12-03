@@ -1,0 +1,9 @@
+POST http://localhost:3005/ediciones
+Content-Type: application/json
+
+{
+  "nombre": "Edición de Prueba",
+  "año": 2027,
+  "sede": "Lima",
+  "descripcion": "Prueba de creacion"
+}

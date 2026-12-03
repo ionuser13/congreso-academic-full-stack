@@ -1,6 +1,7 @@
 import express from 'express'
 import bodyParser from 'body-parser';
 import cors from 'cors';
+import edicionesRouter from './src/routes/ediciones.js'; // <-- Importamos el router
 
 // HU-1 — Cuenta y acceso
 import usuariosRouter from './src/routes/usuarios.routes.js'
@@ -20,6 +21,7 @@ app.use('/usuarios', usuariosRouter);
 app.use('/invitaciones', invitacionesRouter);
 app.use('/recuperacion', recuperacionRouter);
 
-// HU-2 a HU-6: cada integrante agrega aquí su router.
+// HU-2
+app.use('/ediciones', edicionesRouter); // <-- Registramos el router
 
 export default app;

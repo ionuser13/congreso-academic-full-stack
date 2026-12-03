@@ -1,13 +1,60 @@
+// Asociaciones entre los modelos (hasMany / belongsTo).
+// Cada integrante importa aquí sus modelos, agrega sus relaciones
+// y los exporta al final.
+
+import Edicion from './Edicion.js';
+import EjeTematico from './EjeTematico.js';
+import TipoTrabajo from './TipoTrabajo.js';
+import FechaLimite from './FechaLimite.js';
+import CriterioEvaluacion from './CriterioEvaluacion.js';
+
 import Usuario from './usuario.js';
 import LineaInteres from './lineaInteres.js';
 import InvitacionComite from './invitacionComite.js';
 import TokenRecuperacion from './tokenRecuperacion.js';
 
-// ---------- HU-1 — Cuenta y acceso ----------
-// usuarios 1 ----> N lineas_interes        (líneas de interés del revisor)
-// usuarios 1 ----> N invitaciones_comite   (el comité invita a nuevos miembros)
-// usuarios 1 ----> N tokens_recuperacion   (enlaces para recuperar la contraseña)
+// ----------- HU-2 — Configuración de la edición -----------
+Edicion.hasMany(EjeTematico, {
+  foreignKey: 'edicionId',
+  as: 'ejesTematicos',
+  onDelete: 'CASCADE',
+});
+EjeTematico.belongsTo(Edicion, {
+  foreignKey: 'edicionId',
+  as: 'edicion',
+});
 
+Edicion.hasMany(TipoTrabajo, {
+  foreignKey: 'edicionId',
+  as: 'tiposTrabajo',
+  onDelete: 'CASCADE',
+});
+TipoTrabajo.belongsTo(Edicion, {
+  foreignKey: 'edicionId',
+  as: 'edicion',
+});
+
+Edicion.hasMany(FechaLimite, {
+  foreignKey: 'edicionId',
+  as: 'fechasLimite',
+  onDelete: 'CASCADE',
+});
+FechaLimite.belongsTo(Edicion, {
+  foreignKey: 'edicionId',
+  as: 'edicion',
+});
+
+Edicion.hasMany(CriterioEvaluacion, {
+  foreignKey: 'edicionId',
+  as: 'criteriosEvaluacion',
+  onDelete: 'CASCADE',
+});
+CriterioEvaluacion.belongsTo(Edicion, {
+  foreignKey: 'edicionId',
+  as: 'edicion',
+});
+
+// ----------- HU-1 — Cuenta y acceso -----------
 Usuario.hasMany(LineaInteres, { foreignKey: 'usuarioId', as: 'lineas', onDelete: 'CASCADE' });
 LineaInteres.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 
@@ -17,10 +64,18 @@ InvitacionComite.belongsTo(Usuario, { foreignKey: 'invitadoPor', as: 'invitador'
 Usuario.hasMany(TokenRecuperacion, { foreignKey: 'usuarioId', onDelete: 'CASCADE' });
 TokenRecuperacion.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 
-// ---------- HU-2 a HU-6 ----------
-// Cada integrante importa aquí sus modelos y agrega sus asociaciones.
-// HU-2: al crear EjeTematico, agregar también:
-//   EjeTematico.hasMany(LineaInteres, { foreignKey: 'ejeId' });
-//   LineaInteres.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
+// Relación entre EjeTematico (HU-2) y LineaInteres (HU-1)
+EjeTematico.hasMany(LineaInteres, { foreignKey: 'ejeId' });
+LineaInteres.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
 
-export { Usuario, LineaInteres, InvitacionComite, TokenRecuperacion }
+export {
+  Edicion,
+  EjeTematico,
+  TipoTrabajo,
+  FechaLimite,
+  CriterioEvaluacion,
+  Usuario,
+  LineaInteres,
+  InvitacionComite,
+  TokenRecuperacion,
+};

@@ -4,55 +4,24 @@ class RepositoryBase {
   }
 
   async findAll() {
-    try {
-      return await this.model.findAll();
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+    return this.model.findAll();
   }
 
   async create(entity) {
-    try {
-      return await this.model.create(entity)
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+    return this.model.create(entity);
   }
 
   async findOne(id) {
-    try {
-      return await this.model.findOne({
-        where: { id: id}
-      })
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+    return this.model.findOne({ where: { id } });
   }
 
   async update(entity, id) {
-    try {
-      return await this.model.update(entity, {
-        where: { id: id}
-      })
-    } catch (error) {
-      console.log(error);
-      return null; 
-    }
+    return this.model.update(entity, { where: { id } });
   }
 
   async remove(id) {
-    try {
-      return await this.model.destroy({
-        where: {id: id}
-      })
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+    return this.model.destroy({ where: { id } });
   }
 }
 
-export default RepositoryBase
+export default RepositoryBase;

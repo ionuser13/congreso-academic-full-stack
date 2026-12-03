@@ -1,20 +1,35 @@
-import sequelize from "../config/database.js"
-import { Usuario, LineaInteres, InvitacionComite } from '../models/relaciones.js'
-import { cifrarContrasena } from '../utils/cifrado.js'
-import { readFileSync } from 'node:fs'
+import sequelize from '../config/database.js';
+import 'dotenv/config';
+import { readFileSync } from 'node:fs';
+import {
+  Edicion,
+  EjeTematico,
+  TipoTrabajo,
+  FechaLimite,
+  CriterioEvaluacion,
+  Usuario,
+  LineaInteres,
+  InvitacionComite,
+} from '../models/relaciones.js';
+import { cifrarContrasena } from '../utils/cifrado.js';
+import {
+  edicionInicial,
+  ejesTematicosIniciales,
+  tiposTrabajoIniciales,
+  fechasLimiteIniciales,
+  criteriosEvaluacionIniciales,
+} from './semilla/edicionSemilla.js';
 
-// Carga en PostgreSQL los MISMOS datos semilla de la primera entrega
-// (antes estaban en src/shared/mocks/ del front).
 const leerJson = (archivo) =>
   JSON.parse(readFileSync(new URL(`./semilla/${archivo}`, import.meta.url), 'utf8'));
 
-// ---------- HU-1 ----------
+// ----------- HU-1 -----------
 const usuariosSemilla = leerJson('usuarios.json');
 const invitacionesSemilla = leerJson('invitacionesComite.json');
 
 const usuarios = usuariosSemilla.map(({ lineasInteres, contrasena, ...u }) => ({
   ...u,
-  contrasena: cifrarContrasena(contrasena)        // se guardan cifradas
+  contrasena: cifrarContrasena(contrasena),
 }));
 
 const lineasInteres = usuariosSemilla.flatMap((u) =>
@@ -24,29 +39,68 @@ const lineasInteres = usuariosSemilla.flatMap((u) =>
 const invitaciones = invitacionesSemilla.map((inv, i) => ({ id: i + 1, ...inv }));
 
 async function migrate() {
+  const t = await sequelize.transaction();
+
   try {
-    await sequelize.sync({ force: true })
+    await sequelize.authenticate();
+    await sequelize.sync({ force: true, transaction: t });
 
-    // HU-1
-    await Usuario.bulkCreate(usuarios);
-    await LineaInteres.bulkCreate(lineasInteres);
-    await InvitacionComite.bulkCreate(invitaciones);
+    // ----------- HU-2: Edición, ejes (101-106), tipos (201-204), fechas y criterios -----------
+    const edicionCreada = await Edicion.create(edicionInicial, { transaction: t });
+    const edicionId = edicionCreada.id;
 
-    // HU-2 a HU-6: cada integrante agrega aquí sus bulkCreate (en orden de dependencias).
+    await EjeTematico.bulkCreate(
+      ejesTematicosIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
 
-    // Ajusta los contadores de id para que los nuevos registros no choquen.
-    for (const tabla of ['usuarios', 'lineas_interes', 'invitaciones_comite']) {
+    await TipoTrabajo.bulkCreate(
+      tiposTrabajoIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    await FechaLimite.bulkCreate(
+      fechasLimiteIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    await CriterioEvaluacion.bulkCreate(
+      criteriosEvaluacionIniciales.map((item) => ({ ...item, edicionId })),
+      { transaction: t }
+    );
+
+    // ----------- HU-1: Usuarios, líneas de interés e invitaciones -----------
+    await Usuario.bulkCreate(usuarios, { transaction: t });
+    await LineaInteres.bulkCreate(lineasInteres, { transaction: t });
+    await InvitacionComite.bulkCreate(invitaciones, { transaction: t });
+
+    // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
+    const tablas = [
+      'ediciones',
+      'ejes_tematicos',
+      'tipos_trabajo',
+      'fechas_limite',
+      'criterios_evaluacion',
+      'usuarios',
+      'lineas_interes',
+      'invitaciones_comite',
+    ];
+
+    for (const tabla of tablas) {
       await sequelize.query(
-        `SELECT setval(pg_get_serial_sequence('${tabla}', 'id'), COALESCE((SELECT MAX(id) FROM ${tabla}), 1))`
-      )
+        `SELECT setval(pg_get_serial_sequence('${tabla}', 'id'), COALESCE((SELECT MAX(id) FROM ${tabla}), 1));`,
+        { transaction: t }
+      );
     }
 
-    console.log('Migracion terminada!')
-
+    await t.commit();
+    console.log('Migración terminada con éxito!');
   } catch (error) {
-    console.log(error)
+    await t.rollback();
+    console.error('Error en la migración:', error);
+    process.exitCode = 1;
   } finally {
-    await sequelize.close()
+    await sequelize.close();
   }
 }
 
