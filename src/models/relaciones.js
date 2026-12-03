@@ -12,6 +12,8 @@ import Usuario from './usuario.js';
 import LineaInteres from './lineaInteres.js';
 import InvitacionComite from './invitacionComite.js';
 import TokenRecuperacion from './tokenRecuperacion.js';
+import Evaluacion from './evaluacion.js';
+import DecisionFinal from './decisionFinal.js';
 
 // ----------- HU-2 — Configuración de la edición -----------
 Edicion.hasMany(EjeTematico, {
@@ -68,6 +70,13 @@ TokenRecuperacion.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 EjeTematico.hasMany(LineaInteres, { foreignKey: 'ejeId' });
 LineaInteres.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
 
+// ----------- HU-5 — Revisión y dictamen -----------
+// usuarios 1 ----> N evaluaciones   (un revisor entrega varias evaluaciones)
+// evaluaciones.revisionId / trabajoId y decisiones_finales.trabajoId apuntan a
+// HU-4 (revisiones) y HU-3 (trabajos); se les agrega la FK cuando existan.
+Usuario.hasMany(Evaluacion, { foreignKey: 'revisorId', as: 'evaluaciones' });
+Evaluacion.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
+
 export {
   Edicion,
   EjeTematico,
@@ -78,4 +87,6 @@ export {
   LineaInteres,
   InvitacionComite,
   TokenRecuperacion,
+  Evaluacion,
+  DecisionFinal,
 };

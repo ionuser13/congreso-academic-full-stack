@@ -1,0 +1,49 @@
+### HU-5 — Decisión final del comité
+@base = http://localhost:3005
+
+### Trabajo sin decisión → 404
+GET {{base}}/decisiones/1
+
+### Guardar sin publicar → 200
+PUT {{base}}/decisiones/1
+Content-Type: application/json
+
+{
+  "decision": "Aceptar",
+  "retroalimentacion": "El comité acepta el trabajo. Atienda las observaciones de los revisores.",
+  "editado": false
+}
+
+### Decisión inválida → 400
+PUT {{base}}/decisiones/1
+Content-Type: application/json
+
+{ "decision": "Quizás", "retroalimentacion": "x" }
+
+### Publicar sin retroalimentación → 400
+POST {{base}}/decisiones/1/publicar
+Content-Type: application/json
+
+{ "decision": "Aceptar", "retroalimentacion": "" }
+
+### Publicar → 201 (no se puede deshacer)
+POST {{base}}/decisiones/1/publicar
+Content-Type: application/json
+
+{
+  "decision": "Aceptar",
+  "retroalimentacion": "El comité acepta el trabajo. Atienda las observaciones de los revisores.",
+  "editado": false
+}
+
+### Modificar una decisión publicada → 409
+PUT {{base}}/decisiones/1
+Content-Type: application/json
+
+{ "decision": "Rechazar", "retroalimentacion": "Cambio de opinión." }
+
+### Publicar un trabajo sin revisiones entregadas → 409
+POST {{base}}/decisiones/10/publicar
+Content-Type: application/json
+
+{ "decision": "Aceptar", "retroalimentacion": "Sin revisiones." }

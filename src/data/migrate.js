@@ -10,6 +10,7 @@ import {
   Usuario,
   LineaInteres,
   InvitacionComite,
+  Evaluacion,
 } from '../models/relaciones.js';
 import { cifrarContrasena } from '../utils/cifrado.js';
 import {
@@ -37,6 +38,11 @@ const lineasInteres = usuariosSemilla.flatMap((u) =>
 );
 
 const invitaciones = invitacionesSemilla.map((inv, i) => ({ id: i + 1, ...inv }));
+
+// ---------- HU-5 ----------
+// Las evaluaciones semilla son las revisiones ya entregadas de la primera entrega.
+// fechaEnvio queda vacía: la fecha de entrega viene de la asignación (HU-4).
+const evaluaciones = leerJson('evaluaciones.json');
 
 async function migrate() {
   const t = await sequelize.transaction();
@@ -74,6 +80,9 @@ async function migrate() {
     await LineaInteres.bulkCreate(lineasInteres, { transaction: t });
     await InvitacionComite.bulkCreate(invitaciones, { transaction: t });
 
+    // ----------- HU-5: Evaluaciones (después de HU-1; HU-3 y HU-4 irán antes cuando existan) -----------
+    await Evaluacion.bulkCreate(evaluaciones, { transaction: t });
+
     // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
     const tablas = [
       'ediciones',
@@ -84,6 +93,8 @@ async function migrate() {
       'usuarios',
       'lineas_interes',
       'invitaciones_comite',
+      'evaluaciones',
+      'decisiones_finales',
     ];
 
     for (const tabla of tablas) {
