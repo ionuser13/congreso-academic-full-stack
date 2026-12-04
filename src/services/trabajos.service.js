@@ -1,6 +1,6 @@
 import * as repo from '../repositories/trabajos.repository.js';
 import { obtenerEdicionActual } from '../repositories/edicion.repository.js';
-import { seguimientosPorTrabajo, dictamenDe } from '../repositories/seguimientoRevisiones.repository.js';
+import { seguimientosPorTrabajo, dictamenDe } from '../repositories/seguimientoRevisiones.repository.js';  
 import { etapas } from '../utils/constantesTrabajos.js';
 import { ErrorApi } from '../utils/errores.js';
 import { norm, limpiarDatos, validarParcial, validarCompleto, validarCoautores } from '../utils/validacionTrabajos.js';
