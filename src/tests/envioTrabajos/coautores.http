@@ -1,0 +1,125 @@
+@baseUrl = http://localhost:3005
+@idA = 1
+@idB = 3
+@correoA = rosa.quispe@aloe.ulima.edu.pe
+@correoB = diego.chavez@aloe.ulima.edu.pe
+# Id de un tipo con admiteCoautores = false (míralo en /catalogos). Si ninguno, omite los pasos 12-13.
+@tipoSinCoautores = 204
+
+### 1. Crear borrador (tipo 201 admite hasta 4 coautores)
+# @name crear
+POST {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] Prueba de coautores", "tipoId": 201, "ejeId": 101 }
+
+### 2. Coautor con el correo del principal → 422, campos["coautores.0.correo"]
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [{ "nombreCompleto": "Persona Uno", "correo": "{{correoA}}", "institucion": "Universidad de Lima" }],
+  "correspondencia": "{{correoA}}"
+}
+
+### 3. Correo repetido (distinto en mayúsculas) → 422, campos["coautores.1.correo"]
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [
+    { "nombreCompleto": "Persona Uno", "correo": "uno@ejemplo.com", "institucion": "Universidad de Lima" },
+    { "nombreCompleto": "Persona Dos", "correo": "UNO@ejemplo.com", "institucion": "Universidad de Lima" }
+  ],
+  "correspondencia": "{{correoA}}"
+}
+
+### 4. Más coautores que el máximo (5 > 4) → 422, campos.coautores
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [
+    { "nombreCompleto": "C1", "correo": "c1@ejemplo.com", "institucion": "ULima" },
+    { "nombreCompleto": "C2", "correo": "c2@ejemplo.com", "institucion": "ULima" },
+    { "nombreCompleto": "C3", "correo": "c3@ejemplo.com", "institucion": "ULima" },
+    { "nombreCompleto": "C4", "correo": "c4@ejemplo.com", "institucion": "ULima" },
+    { "nombreCompleto": "C5", "correo": "c5@ejemplo.com", "institucion": "ULima" }
+  ],
+  "correspondencia": "{{correoA}}"
+}
+
+### 5. Correspondencia que no es ninguno de los autores → 422, campos.correspondencia
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [{ "nombreCompleto": "Persona Uno", "correo": "uno@ejemplo.com", "institucion": "ULima" }],
+  "correspondencia": "desconocido@ejemplo.com"
+}
+
+### 6. Válido: un externo y B → 200
+# Revisa: mismo orden enviado, correos en minúsculas, correspondenciaConfirmada=true
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [
+    { "nombreCompleto": "Externo Prueba", "correo": "Externo@Ejemplo.com", "institucion": "Otra Universidad" },
+    { "nombreCompleto": "Usuario B", "correo": "{{correoB}}", "institucion": "Universidad de Lima" }
+  ],
+  "correspondencia": "{{correoA}}"
+}
+
+### 7. B ve el trabajo en su lista → debe incluir el código creado
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: {{idB}}
+
+### 8. B abre el detalle → 200, permisos.puedeEditar = false
+GET {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}
+X-Usuario-Id: {{idB}}
+
+### 9. B intenta editar → 403 SOLO_AUTOR_PRINCIPAL
+PATCH {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}
+X-Usuario-Id: {{idB}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] B no debería poder" }
+
+### 10. B intenta cambiar coautores → 403 SOLO_AUTOR_PRINCIPAL
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idB}}
+Content-Type: application/json
+
+{ "coautores": [], "correspondencia": "{{correoB}}" }
+
+### 11. Vaciar la lista → 200, coautores = []
+PUT {{baseUrl}}/trabajos/{{crear.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "coautores": [], "correspondencia": "{{correoA}}" }
+
+### 12. Tipo sin coautores: crear
+# @name crearSin
+POST {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] Tipo sin coautores", "tipoId": {{tipoSinCoautores}}, "ejeId": 101 }
+
+### 13. …y agregar un coautor → 422, campos.coautores
+PUT {{baseUrl}}/trabajos/{{crearSin.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "coautores": [{ "nombreCompleto": "Alguien", "correo": "alguien@ejemplo.com", "institucion": "ULima" }],
+  "correspondencia": "{{correoA}}"
+}

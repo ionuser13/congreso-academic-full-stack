@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:3005
+@idA = 1
+# Un código propio de A
+@codigoPropio = TRB-2026-042
+
+# ANTES, en Neon:
+#   UPDATE ediciones SET estado = 'recepcion_cerrada'
+#   WHERE id = (SELECT id FROM ediciones ORDER BY anio DESC, id DESC LIMIT 1);
+# AL TERMINAR, vuelve a 'recepcion_abierta'.
+
+### 1. Catálogos → etapa = recepcion_cerrada
+GET {{baseUrl}}/trabajos/catalogos
+X-Usuario-Id: {{idA}}
+
+### 2. Crear con recepción cerrada → 409 RECEPCION_CERRADA
+POST {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] No debería crearse" }
+
+### 3. Editar con recepción cerrada → 409 RECEPCION_CERRADA
+PATCH {{baseUrl}}/trabajos/{{codigoPropio}}
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] No debería cambiar" }
+
+### 4. Enviar con recepción cerrada → 409 RECEPCION_CERRADA
+POST {{baseUrl}}/trabajos/{{codigoPropio}}/enviar
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{}
+
+### 5. Leer sigue permitido → 200, permisos.puedeEditar = false
+GET {{baseUrl}}/trabajos/{{codigoPropio}}
+X-Usuario-Id: {{idA}}
+
+### 6. Privacidad (con estado = 'resultados_publicados' en la BD)
+# Revisa: dictamen es null mientras HU-4/5 no tengan tablas, y en ninguna parte
+# aparece "notasComite" ni datos de revisores.
+GET {{baseUrl}}/trabajos/{{codigoPropio}}
+X-Usuario-Id: {{idA}}
