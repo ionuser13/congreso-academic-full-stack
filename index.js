@@ -6,9 +6,9 @@ import './src/models/relaciones.js';
 async function main() {
   try {
     // Comprobar la conexión sin modificar las tablas existentes.
-    await sequelize.authenticate();
+    await sequelize.sync({ force: false });
 
-    console.log('Conexión a la base de datos verificada.');
+    console.log('Base de datos sincronizada.');
 
     const PORT = process.env.PORT || 3005;
 

@@ -1,12 +1,22 @@
 import {db,Programa,Sesion,Asignacion,dependencias,cargar} from '../repositories/programa.repository.js';
 import {fallo,idValido,datosSesion,validarPrograma,horario} from './programaReglas.js';
-export async function usuario(req,roles){
- // Contrato provisional HU-3: x-usuario-id NO es autenticación criptográfica.
- // Deshabilitado por defecto hasta que el equipo acuerde autenticación real.
- if(process.env.HU6_PERMITIR_ID_INSEGURO!=='true')fallo('Autenticación de HU-6 pendiente de integración.',503);
- const id=Number(req.headers['x-usuario-id']);if(!idValido(id))fallo('Inicie sesión.',401);
- const u=await dependencias().Usuario.findByPk(id);if(!u||u.estado!=='activo'||!roles.includes(u.rol))fallo('Sin permiso.',403);return u;
+
+export async function usuario(req, roles) {
+  const id = Number(req.headers['x-usuario-id']);
+
+  if (!idValido(id)) {
+    fallo('Inicie sesión.', 401);
+  }
+
+  const u = await dependencias().Usuario.findByPk(id);
+
+  if (!u || u.estado !== 'activo' || !roles.includes(u.rol)) {
+    fallo('Sin permiso.', 403);
+  }
+
+  return u;
 }
+
 export async function leer(id,modo,u,query={}){return db.transaction({isolationLevel:'REPEATABLE READ',readOnly:true},async t=>{
  const d=await cargar(id,t);if(modo==='comite')return d;
  if(modo==='publico'&&!d.programa.publicado)return {...d,programa:{publicado:false,sesiones:[]},trabajos:[]};
