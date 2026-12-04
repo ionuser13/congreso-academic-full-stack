@@ -18,7 +18,7 @@ import Revision from './revision.js';
 
 import Trabajo from './Trabajo.js';
 import Coautor from './Coautor.js';
-
+import { Programa, Sesion, Asignacion } from './ProgramaHU6.js';
 // ----------- HU-2 — Configuración de la edición -----------
 Edicion.hasMany(EjeTematico, {
   foreignKey: 'edicionId',
@@ -132,4 +132,7 @@ export {
   Evaluacion,
   DecisionFinal,
   Revision,
+  Programa,
+  Sesion,
+  Asignacion,
 };
