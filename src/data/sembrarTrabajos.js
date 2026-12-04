@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import sequelize from '../config/database.js';
 import { Edicion, Usuario, EjeTematico, TipoTrabajo, Trabajo, Coautor } from '../models/relaciones.js';
 import { aIsoLima } from '../utils/fechas.js';
-import { ESTADOS_TRABAJO } from '../utils/constantesTrabajos.js';
+import { estadosTrabajo } from '../utils/constantesTrabajos.js';
 
 const trabajosJson = JSON.parse(readFileSync(new URL('./semilla/trabajos.json', import.meta.url), 'utf8'));
 const norm = (c) => String(c ?? '').trim().toLowerCase();
@@ -22,7 +22,7 @@ export async function sembrarTrabajos(transaction) {
     if (!autor) { console.warn(`[omitido] ${j.codigo}: no existe el usuario ${j.autorPrincipalId}`); continue; }
 
     let estado = j.estado;
-    if (!ESTADOS_TRABAJO.includes(estado)) { console.warn(`[aviso] ${j.codigo}: estado "${estado}" → enviado`); estado = 'enviado'; }
+    if (!estadosTrabajo.includes(estado)) { console.warn(`[aviso] ${j.codigo}: estado "${estado}" → enviado`); estado = 'enviado'; }
     if (j.ejeId && !ejeIds.has(j.ejeId)) console.warn(`[aviso] ${j.codigo}: ejeId ${j.ejeId} no existe → null`);
     if (j.tipoId && !tipoIds.has(j.tipoId)) console.warn(`[aviso] ${j.codigo}: tipoId ${j.tipoId} no existe → null`);
 
