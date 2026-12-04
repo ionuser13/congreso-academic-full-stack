@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:3005
+@idA = 1
+# Un código que NO sea de A ni donde A sea coautor (míralo en la tabla trabajos)
+@codigoAjeno = TRB-2026-040
+
+### 1. Catálogos → 200: etapa, fechas ISO con -05:00, tipos, ejes, criterios
+GET {{baseUrl}}/trabajos/catalogos
+X-Usuario-Id: {{idA}}
+
+### 2. Mis trabajos → 200 { trabajos: [...] } solo los de A (autor o coautor), ordenados por código
+# Revisa: id con forma TRB-AAAA-NNN, campo visible, y ningún id numérico de BD
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+
+### 3. Trabajo ajeno → 404 NO_ENCONTRADO (no 403)
+GET {{baseUrl}}/trabajos/{{codigoAjeno}}
+X-Usuario-Id: {{idA}}
+
+### 4. Código con formato inválido → 404
+GET {{baseUrl}}/trabajos/ABC
+X-Usuario-Id: {{idA}}
+
+### 5. Intento de inyección en el código → 404
+GET {{baseUrl}}/trabajos/TRB-2026-001'%20OR%20'1'='1
+X-Usuario-Id: {{idA}}

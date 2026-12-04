@@ -99,3 +99,146 @@ SELECT setval(pg_get_serial_sequence('invitaciones_comite', 'id'), (SELECT MAX(i
 
 -- ---------- HU-2 a HU-6 ----------
 -- Cada integrante agrega sus tablas y datos en este generador.
+--HU-3 
+CREATE TABLE IF NOT EXISTS trabajos (
+  id                          SERIAL PRIMARY KEY,
+  codigo                      VARCHAR(20)  NOT NULL UNIQUE,
+  titulo                      VARCHAR(300) NOT NULL DEFAULT '',
+  resumen                     TEXT         NOT NULL DEFAULT '',
+  "palabrasClave"             VARCHAR(80)[] NOT NULL DEFAULT ARRAY[]::VARCHAR(80)[],
+  "enlaceDocumento"           VARCHAR(500) NOT NULL DEFAULT '',
+  estado                      VARCHAR(20)  NOT NULL DEFAULT 'borrador'
+                              CHECK (estado IN ('borrador','enviado','en_revision','aceptado','rechazado')),
+  "correspondenciaCorreo"     VARCHAR(255),
+  "correspondenciaConfirmada" BOOLEAN      NOT NULL DEFAULT false,
+  "fechaEnvio"                TIMESTAMPTZ,
+  version                     INTEGER      NOT NULL DEFAULT 1,
+  "createdAt"                 TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  "updatedAt"                 TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  "edicionId"                 INTEGER NOT NULL REFERENCES ediciones(id)       ON DELETE RESTRICT ON UPDATE CASCADE,
+  "autorPrincipalId"          INTEGER NOT NULL REFERENCES usuarios(id)        ON DELETE RESTRICT ON UPDATE CASCADE,
+  "tipoId"                    INTEGER REFERENCES tipos_trabajo(id)            ON DELETE SET NULL ON UPDATE CASCADE,
+  "ejeId"                     INTEGER REFERENCES ejes_tematicos(id)           ON DELETE SET NULL ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS trabajos_autor_idx   ON trabajos ("autorPrincipalId");
+CREATE INDEX IF NOT EXISTS trabajos_edicion_idx ON trabajos ("edicionId");
+
+CREATE TABLE IF NOT EXISTS coautores (
+  id           SERIAL PRIMARY KEY,
+  nombre       VARCHAR(255) NOT NULL,
+  correo       VARCHAR(255) NOT NULL,          -- siempre en minúsculas
+  institucion  VARCHAR(255) NOT NULL,
+  posicion     INTEGER NOT NULL,               -- orden de firma
+  "createdAt"  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  "updatedAt"  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  "trabajoId"  INTEGER NOT NULL REFERENCES trabajos(id)  ON DELETE CASCADE ON UPDATE CASCADE,
+  "usuarioId"  INTEGER REFERENCES usuarios(id)           ON DELETE SET NULL ON UPDATE CASCADE
+);
+CREATE UNIQUE INDEX IF NOT EXISTS coautores_trabajo_correo_uq ON coautores ("trabajoId", correo);
+CREATE INDEX IF NOT EXISTS coautores_correo_idx ON coautores (correo);
+
+-- ============ HU-3: TRABAJOS ============
+-- La edición se toma como la más reciente. Correspondencia = correo del autor principal.
+-- Fechas en hora de Lima (-05:00).
+INSERT INTO trabajos
+  (id, codigo, "edicionId", "autorPrincipalId", "tipoId", "ejeId", titulo, resumen,
+   "palabrasClave", "enlaceDocumento", estado, "correspondenciaCorreo",
+   "correspondenciaConfirmada", "fechaEnvio", version, "createdAt", "updatedAt")
+SELECT v.id, v.codigo,
+       (SELECT id FROM ediciones ORDER BY anio DESC, id DESC LIMIT 1),
+       v.autor, v.tipo, v.eje, v.titulo, v.resumen, v.palabras, v.enlace, v.estado,
+       (SELECT lower(correo) FROM usuarios WHERE id = v.autor),
+       (v.estado <> 'borrador'),
+       v.envio::timestamptz, 1, now(), now()
+FROM (VALUES
+  (1,  'TRB-2026-031', 3, 201, 102,
+   'Refactorización guiada por métricas de deuda técnica',
+   'Propuesta de priorización de refactorizaciones a partir de métricas estáticas de deuda técnica en proyectos de curso.',
+   ARRAY['deuda técnica','refactorización','métricas']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-031', 'en_revision', '2026-09-24 10:12:00-05'),
+  (2,  'TRB-2026-035', 1, 202, 102,
+   'Pruebas automatizadas en proyectos universitarios de software',
+   'Estudio del efecto de las pruebas automatizadas sobre la tasa de defectos en proyectos de pregrado.',
+   ARRAY['testing','automatización','calidad']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-035', 'en_revision', '2026-09-25 18:40:00-05'),
+  (3,  'TRB-2026-040', 5, 204, 102,
+   'Arquitectura de microservicios para un sistema de matrícula',
+   'Diseño y evaluación de una arquitectura de microservicios aplicada al proceso de matrícula universitaria.',
+   ARRAY['microservicios','arquitectura','matrícula']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-040', 'en_revision', '2026-09-26 09:05:00-05'),
+  (4,  'TRB-2026-042', 1, 201, 101,
+   'Predicción de deserción universitaria mediante aprendizaje supervisado',
+   'Modelos de clasificación para anticipar el riesgo de deserción en los primeros ciclos.',
+   ARRAY['deserción','aprendizaje supervisado','educación']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-042', 'en_revision', '2026-09-22 21:15:00-05'),
+  (5,  'TRB-2026-045', 5, 201, 106,
+   'Detección de fraude en pagos móviles con modelos de árboles',
+   'Comparación de árboles de decisión y bosques aleatorios para detectar transacciones fraudulentas.',
+   ARRAY['fraude','pagos móviles','árboles de decisión']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-045', 'en_revision', '2026-09-23 16:30:00-05'),
+  (6,  'TRB-2026-046', 1, 202, 104,
+   'Incubadora universitaria y transferencia tecnológica en Lima',
+   'Análisis del rol de las incubadoras universitarias en la transferencia tecnológica local.',
+   ARRAY['incubadora','transferencia tecnológica','emprendimiento']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-046', 'enviado', '2026-09-29 11:20:00-05'),
+  (7,  'TRB-2026-047', 5, 202, 101,
+   'Segmentación de estudiantes por hábitos de estudio',
+   'Agrupamiento no supervisado de estudiantes según patrones de estudio declarados.',
+   ARRAY['clustering','hábitos de estudio','analítica']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-047', 'enviado', '2026-09-29 20:02:00-05'),
+  (8,  'TRB-2026-049', 3, 201, 101,
+   'Reconocimiento de patrones en consumo eléctrico del campus',
+   'Detección de patrones anómalos de consumo eléctrico a partir de series de tiempo del campus.',
+   ARRAY['series de tiempo','consumo eléctrico','anomalías']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-049', 'en_revision', '2026-09-27 08:55:00-05'),
+  (9,  'TRB-2026-051', 1, 202, 103,
+   'Evaluación del uso de agua reciclada en riego de áreas verdes del campus',
+   'Medición del ahorro hídrico obtenido al regar áreas verdes con agua tratada.',
+   ARRAY['agua reciclada','riego','campus sostenible']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-051', 'aceptado', '2026-09-21 13:44:00-05'),
+  (10, 'TRB-2026-053', 5, 203, 105,
+   'Bienestar emocional y rendimiento académico en primeros ciclos',
+   'Relación entre indicadores de bienestar reportados y el rendimiento en los dos primeros ciclos.',
+   ARRAY['bienestar','rendimiento académico','primeros ciclos']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-053', 'en_revision', '2026-09-28 19:10:00-05'),
+  (11, 'TRB-2026-057', 3, 204, 103,
+   'Tablero de indicadores para la gestión de residuos sólidos en Surco',
+   'Construcción de un tablero de indicadores para el seguimiento municipal de residuos sólidos.',
+   ARRAY['residuos sólidos','indicadores','gestión municipal']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-057', 'rechazado', '2026-09-28 22:31:00-05'),
+  (12, 'TRB-2026-062', 1, 202, 103,
+   'Huella hídrica de los comedores universitarios',
+   'Estimación de la huella hídrica asociada a la operación de los comedores del campus.',
+   ARRAY['huella hídrica','comedores','sostenibilidad']::varchar[],
+   'https://drive.google.com/file/d/ejemplo-062', 'enviado', '2026-09-30 23:12:00-05'),
+  (13, 'TRB-2026-058', 1, 203, 101,
+   'Clasificación automática de reclamos vecinales con procesamiento de texto',
+   'Clasificador de reclamos vecinales por categoría usando procesamiento de lenguaje natural.',
+   ARRAY['PLN','reclamos','clasificación']::varchar[],
+   '', 'borrador', NULL),
+  (14, 'TRB-2026-059', 5, 202, 104,
+   'Modelo de negocio para laboratorios universitarios compartidos',
+   'Propuesta de modelo de negocio para el uso compartido de laboratorios entre universidades.',
+   ARRAY['modelo de negocio','laboratorios','colaboración']::varchar[],
+   '', 'borrador', NULL)
+) AS v(id, codigo, autor, tipo, eje, titulo, resumen, palabras, enlace, estado, envio)
+ON CONFLICT (id) DO NOTHING;
+
+-- ============ HU-3: COAUTORES ============
+-- usuarioId se enlaza por correo; queda NULL si no existe en usuarios.
+INSERT INTO coautores
+  ("trabajoId", "usuarioId", nombre, correo, institucion, posicion, "createdAt", "updatedAt")
+SELECT v.trabajo,
+       (SELECT id FROM usuarios WHERE lower(correo) = v.correo),
+       v.nombre, v.correo, v.institucion, v.posicion, now(), now()
+FROM (VALUES
+  (1,  'Andrea Cárdenas Pinto',          'andrea.cardenas@aloe.ulima.edu.pe',  'Universidad de Lima', 1),
+  (3,  'Diego Alonso Chávez Manrique',   'diego.chavez@aloe.ulima.edu.pe',     'Universidad de Lima', 1),
+  (4,  'Diego Alonso Chávez Manrique',   'diego.chavez@aloe.ulima.edu.pe',     'Universidad de Lima', 1),
+  (4,  'Milagros Yupanqui Ríos',         'milagros.yupanqui@aloeulima.edu.pe',     'Universidad de Lima', 2),
+  (11, 'Rosa María Quispe Ttito',        'rosa.quispe@aloe.ulima.edu.pe',      'Universidad de Lima', 1)
+) AS v(trabajo, nombre, correo, institucion, posicion)
+ON CONFLICT ("trabajoId", correo) DO NOTHING;
+
+SELECT setval(pg_get_serial_sequence('"trabajos"','id'),  (SELECT MAX(id) FROM trabajos));
+SELECT setval(pg_get_serial_sequence('"coautores"','id'), (SELECT MAX(id) FROM coautores));

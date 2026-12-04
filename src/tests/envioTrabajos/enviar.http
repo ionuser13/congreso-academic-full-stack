@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:3005
+@idA = 1
+@idB = 3
+@correoA = rosa.quispe@aloe.ulima.edu.pe
+
+### 1. Borrador incompleto
+# @name incompleto
+POST {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] Incompleto" }
+
+### 2. Enviarlo → 422 con tipoId, ejeId, resumen, palabrasClave, enlaceDocumento y correspondencia
+POST {{baseUrl}}/trabajos/{{incompleto.response.body.$.trabajo.id}}/enviar
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{}
+
+### 3. Borrador con todos los datos, sin confirmar correspondencia
+# @name completo
+POST {{baseUrl}}/trabajos
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{
+  "titulo": "[TEST] Trabajo completo",
+  "tipoId": 201,
+  "ejeId": 101,
+  "resumen": "Resumen de prueba suficiente para pasar la validación de envío del trabajo.",
+  "palabrasClave": ["uno", "dos", "tres"],
+  "enlaceDocumento": "https://drive.google.com/file/d/prueba-completo"
+}
+
+### 4. Enviar sin confirmar correspondencia → 422, SOLO campos.correspondencia
+POST {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}/enviar
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{}
+
+### 5. Usuario ajeno intenta enviarlo → 404
+POST {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}/enviar
+X-Usuario-Id: {{idB}}
+Content-Type: application/json
+
+{}
+
+### 6. Confirmar correspondencia (sin coautores)
+PUT {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}/coautores
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "coautores": [], "correspondencia": "{{correoA}}" }
+
+### 7. Enviar → 200; estado=enviado, visible=enviado, enviadoEn con fecha, version aumentó
+POST {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}/enviar
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{}
+
+### 8. Enviar otra vez → 409 YA_ENVIADO
+POST {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}/enviar
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{}
+
+### 9. Editar un enviado dejando el resumen vacío → 422, campos.resumen
+PATCH {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "resumen": "" }
+
+### 10. Editar un enviado con datos válidos → 200 y sigue "enviado"
+PATCH {{baseUrl}}/trabajos/{{completo.response.body.$.trabajo.id}}
+X-Usuario-Id: {{idA}}
+Content-Type: application/json
+
+{ "titulo": "[TEST] Trabajo completo (editado)" }
