@@ -10,6 +10,7 @@ import {
   Usuario,
   LineaInteres,
   InvitacionComite,
+  Revision,
   Evaluacion,
 } from '../models/relaciones.js';
 import { cifrarContrasena } from '../utils/cifrado.js';
@@ -38,6 +39,11 @@ const lineasInteres = usuariosSemilla.flatMap((u) =>
 );
 
 const invitaciones = invitacionesSemilla.map((inv, i) => ({ id: i + 1, ...inv }));
+
+// ---------- HU-4 ----------
+// Asignaciones de revisor de la primera entrega. Los ids son los que
+// referencia evaluaciones.revisionId (HU-5), así que no deben cambiarse.
+const revisiones = leerJson('revisiones.json');
 
 // ---------- HU-5 ----------
 // Las evaluaciones semilla son las revisiones ya entregadas de la primera entrega.
@@ -80,7 +86,10 @@ async function migrate() {
     await LineaInteres.bulkCreate(lineasInteres, { transaction: t });
     await InvitacionComite.bulkCreate(invitaciones, { transaction: t });
 
-    // ----------- HU-5: Evaluaciones (después de HU-1; HU-3 y HU-4 irán antes cuando existan) -----------
+    // ----------- HU-4: Asignaciones de revisión (después de HU-1) -----------
+    await Revision.bulkCreate(revisiones, { transaction: t });
+
+    // ----------- HU-5: Evaluaciones (después de HU-4: referencian revisionId) -----------
     await Evaluacion.bulkCreate(evaluaciones, { transaction: t });
 
     // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
@@ -93,6 +102,7 @@ async function migrate() {
       'usuarios',
       'lineas_interes',
       'invitaciones_comite',
+      'revisiones',
       'evaluaciones',
       'decisiones_finales',
     ];

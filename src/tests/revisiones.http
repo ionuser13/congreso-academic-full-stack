@@ -1,0 +1,143 @@
+### HU-4 — Asignación de revisiones
+### Extensión REST Client de VS Code. Ejecutar con "Send Request".
+
+@host = http://localhost:3005
+
+
+### 1. Listado de todas las revisiones vigentes
+GET {{host}}/revisiones
+
+
+### 2. Revisiones de un trabajo
+GET {{host}}/revisiones?trabajoId=1
+
+
+### 3. Revisiones de un revisor
+GET {{host}}/revisiones?revisorId=2
+
+
+### 4. Solo las pendientes
+GET {{host}}/revisiones?estado=pendiente
+
+
+### 5. Incluir también las retiradas
+GET {{host}}/revisiones?incluirRetiradas=true
+
+
+### 6. Una revisión por id
+GET {{host}}/revisiones/1
+
+
+### 7. Vista 4.4 — seguimiento: vencidas primero + totales
+GET {{host}}/revisiones/seguimiento
+
+
+### 8. Vista 4.3 — carga de cada revisor (derivada con GROUP BY)
+GET {{host}}/revisiones/carga-revisores
+
+
+### 9. Vista 4.1 — resumen de revisiones por trabajo
+GET {{host}}/revisiones/resumen-trabajos
+
+
+### 10. Modal 4.2 — candidatos para un trabajo, con su conflicto
+### El trabajo 4 (TRB-2026-042) tiene a Milagros Yupanqui como coautora:
+### debe aparecer con conflicto "coautoria".
+GET {{host}}/revisiones/candidatos/4
+
+
+### 11. Asignar dos revisores sin conflicto a un trabajo libre
+POST {{host}}/revisiones
+Content-Type: application/json
+
+{
+  "trabajoIds": [6],
+  "revisorIds": [2, 9],
+  "fechaLimite": "2026-10-20"
+}
+
+
+### 12. Asignación en lote: los mismos revisores a varios trabajos
+POST {{host}}/revisiones
+Content-Type: application/json
+
+{
+  "trabajoIds": [7, 12],
+  "revisorIds": [9, 10],
+  "fechaLimite": "2026-10-20"
+}
+
+
+### 13. Intentar asignar a un coautor → se omite, nunca se crea
+POST {{host}}/revisiones
+Content-Type: application/json
+
+{
+  "trabajoIds": [4],
+  "revisorIds": [8],
+  "fechaLimite": "2026-10-20"
+}
+
+
+### 14. Misma institución sin justificación → 400 JUSTIFICACION_REQUERIDA
+POST {{host}}/revisiones
+Content-Type: application/json
+
+{
+  "trabajoIds": [6],
+  "revisorIds": [6, 7],
+  "fechaLimite": "2026-10-20"
+}
+
+
+### 15. Misma institución con justificación → se crea y queda registrada
+POST {{host}}/revisiones
+Content-Type: application/json
+
+{
+  "trabajoIds": [6],
+  "revisorIds": [6, 7],
+  "fechaLimite": "2026-10-20",
+  "justificacion": "Son los únicos revisores disponibles para este eje temático."
+}
+
+
+### 16. Retirar sin motivo → 400 MOTIVO_REQUERIDO
+PUT {{host}}/revisiones/22/retiro
+Content-Type: application/json
+
+{}
+
+
+### 17. Retirar con motivo, sin reemplazo
+PUT {{host}}/revisiones/23/retiro
+Content-Type: application/json
+
+{
+  "motivo": "El revisor no responde a los recordatorios desde el 10 de octubre."
+}
+
+
+### 18. Retirar y reasignar: la revisión 22 está vencida, así que
+### hay que indicar una fecha nueva (no se hereda la vencida).
+PUT {{host}}/revisiones/22/retiro
+Content-Type: application/json
+
+{
+  "motivo": "La revisora informó una carga excesiva y solicitó liberar esta revisión.",
+  "revisorReemplazoId": 13,
+  "fechaLimite": "2026-10-20"
+}
+
+
+### 19. Retirar una ya entregada → 409 YA_ENTREGADA
+PUT {{host}}/revisiones/1/retiro
+Content-Type: application/json
+
+{
+  "motivo": "Prueba de que no se puede retirar una revisión entregada."
+}
+
+
+### 20. Id inexistente → 404
+GET {{host}}/revisiones/9999
