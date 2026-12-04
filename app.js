@@ -8,6 +8,9 @@ import usuariosRouter from './src/routes/usuarios.routes.js'
 import invitacionesRouter from './src/routes/invitaciones.routes.js'
 import recuperacionRouter from './src/routes/recuperacion.routes.js'
 
+// HU-4 — Asignación de revisiones
+import revisionesRouter from './src/routes/revisiones.routes.js'
+
 // HU-5 — Revisión y dictamen
 import evaluacionesRouter from './src/routes/evaluaciones.routes.js'
 import decisionesRouter from './src/routes/decisiones.routes.js'
@@ -31,13 +34,13 @@ app.use('/recuperacion', recuperacionRouter);
 // HU-2
 app.use('/ediciones', edicionesRouter); // <-- Registramos el router
 
+// HU-4
+app.use('/revisiones', revisionesRouter);
+
 // HU-5
 app.use('/evaluaciones', evaluacionesRouter);
 app.use('/decisiones', decisionesRouter);
 
 // HU-6 - Programa del congreso
 app.use('/programa', programaRouter);
-
-// HU-3 y HU-4: pendientes de integración.
-
 export default app;

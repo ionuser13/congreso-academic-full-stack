@@ -14,6 +14,7 @@ import InvitacionComite from './invitacionComite.js';
 import TokenRecuperacion from './tokenRecuperacion.js';
 import Evaluacion from './evaluacion.js';
 import DecisionFinal from './decisionFinal.js';
+import Revision from './revision.js';
 
 import { Programa, Sesion, Asignacion } from './ProgramaHU6.js';
 // ----------- HU-2 — Configuración de la edición -----------
@@ -78,6 +79,23 @@ LineaInteres.belongsTo(EjeTematico, { foreignKey: 'ejeId' });
 Usuario.hasMany(Evaluacion, { foreignKey: 'revisorId', as: 'evaluaciones' });
 Evaluacion.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
 
+// ----------- HU-4 — Asignación de revisiones -----------
+// usuarios 1 ----> N revisiones   (un revisor tiene varias asignaciones)
+Usuario.hasMany(Revision, { foreignKey: 'revisorId', as: 'revisiones', onDelete: 'CASCADE' });
+Revision.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
+
+// Una revisión retirada puede tener su reemplazo (reasignación).
+Revision.belongsTo(Revision, { foreignKey: 'reemplazaA', as: 'reemplazada' });
+
+// revisiones.trabajoId apunta a HU-3 (tabla trabajos). Cuando ese modelo
+// esté en dev, se descomenta aquí — el servicio ya lo usa si existe:
+//   Trabajo.hasMany(Revision, { foreignKey: 'trabajoId', as: 'revisiones', onDelete: 'CASCADE' });
+//   Revision.belongsTo(Trabajo, { foreignKey: 'trabajoId', as: 'trabajo' });
+
+// evaluaciones.revisionId (HU-5) apunta a esta tabla:
+Revision.hasOne(Evaluacion, { foreignKey: 'revisionId', as: 'evaluacion' });
+Evaluacion.belongsTo(Revision, { foreignKey: 'revisionId', as: 'revision' });
+
 export {
   Edicion,
   EjeTematico,
@@ -90,6 +108,7 @@ export {
   TokenRecuperacion,
   Evaluacion,
   DecisionFinal,
+  Revision,
   Programa,
   Sesion,
   Asignacion,
