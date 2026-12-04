@@ -6,7 +6,7 @@ export const horario=(s,i)=>({inicio:hora(minutos(s.horaInicio)+20*i),fin:hora(m
 export const idValido=n=>Number.isSafeInteger(n)&&n>0;
 export function datosSesion(d,ejes){
  const e={}, r={}; for(const k of ['nombre','sala','moderador']){r[k]=typeof d[k]==='string'?d[k].trim():'';if(!r[k]||r[k].length>(k==='sala'?80:150))e[k]='Campo obligatorio o demasiado largo.';}
- r.ejeId=d.ejeId;if(!ejes.some(x=>x.id===r.ejeId))e.ejeId='Seleccione un eje de esta edición.';
+ r.ejeId=Number(d.ejeId);if(!idValido(r.ejeId)||!ejes.some(x=>x.id===r.ejeId))e.ejeId='Seleccione un eje de esta edición.';
  r.fecha=d.fecha;const date=new Date(`${d.fecha}T00:00:00Z`);if(typeof d.fecha!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==d.fecha)e.fecha='Fecha inválida.';
  for(const k of ['horaInicio','horaFin']){r[k]=d[k];if(typeof d[k]!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(d[k]))e[k]='Hora inválida.';}
  if(!e.horaInicio&&!e.horaFin&&minutos(r.horaFin)-minutos(r.horaInicio)<20)e.horaFin='La sesión debe durar al menos 20 minutos.';

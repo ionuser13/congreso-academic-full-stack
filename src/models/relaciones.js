@@ -15,6 +15,7 @@ import TokenRecuperacion from './tokenRecuperacion.js';
 import Evaluacion from './evaluacion.js';
 import DecisionFinal from './decisionFinal.js';
 
+import { Programa, Sesion, Asignacion } from './ProgramaHU6.js';
 // ----------- HU-2 — Configuración de la edición -----------
 Edicion.hasMany(EjeTematico, {
   foreignKey: 'edicionId',
@@ -89,4 +90,7 @@ export {
   TokenRecuperacion,
   Evaluacion,
   DecisionFinal,
+  Programa,
+  Sesion,
+  Asignacion,
 };

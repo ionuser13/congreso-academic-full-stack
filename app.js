@@ -12,6 +12,9 @@ import recuperacionRouter from './src/routes/recuperacion.routes.js'
 import evaluacionesRouter from './src/routes/evaluaciones.routes.js'
 import decisionesRouter from './src/routes/decisiones.routes.js'
 
+// HU-6 - Programa del congreso
+import programaRouter from './src/routes/programa.routes.js'
+
 const app = express();
 app.use(bodyParser.json());
 app.use(cors());
@@ -32,6 +35,9 @@ app.use('/ediciones', edicionesRouter); // <-- Registramos el router
 app.use('/evaluaciones', evaluacionesRouter);
 app.use('/decisiones', decisionesRouter);
 
-// HU-3, HU-4 y HU-6: cada integrante agrega aquí su router.
+// HU-6 - Programa del congreso
+app.use('/programa', programaRouter);
+
+// HU-3 y HU-4: pendientes de integración.
 
 export default app;
