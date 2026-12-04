@@ -21,6 +21,7 @@ import {
   fechasLimiteIniciales,
   criteriosEvaluacionIniciales,
 } from './semilla/edicionSemilla.js';
+import {sembrarTrabajos} from './sembrarTrabajos.js';
 
 const leerJson = (archivo) =>
   JSON.parse(readFileSync(new URL(`./semilla/${archivo}`, import.meta.url), 'utf8'));
@@ -86,6 +87,8 @@ async function migrate() {
     await LineaInteres.bulkCreate(lineasInteres, { transaction: t });
     await InvitacionComite.bulkCreate(invitaciones, { transaction: t });
 
+    // ----------- HU-3: Trabajos y coautores -----------
+    await sembrarTrabajos(t);
     // ----------- HU-4: Asignaciones de revisión (después de HU-1) -----------
     await Revision.bulkCreate(revisiones, { transaction: t });
 

@@ -12,7 +12,8 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "migrate": "node src/data/migrate.js",
-    "sql": "node src/data/generar-sql.js"
+    "sql": "node src/data/generar-sql.js",
+    "seed:trabajos": "node src/data/seed-trabajos.js"
   },
   "dependencies": {
     "body-parser": "^2.2.0",

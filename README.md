@@ -37,18 +37,46 @@ y la cadena de conexión **nunca** se sube al repositorio.
 ## Ejecutar en local
 
 1. `npm install`
-2. Copia `.env.example` como `.env` y pega la cadena `DATABASE_URL` de Neon.
-3. `npm run migrate` → crea las tablas y carga los datos semilla.
+2. Copia `.env.example` como `.env` y reemplaza `DATABASE_URL` con la cadena de conexión de Neon.
+3. Solo si la base está vacía y es desechable: `npm run migrate` crea las tablas y carga datos semilla.
 4. `npm run dev` → API en `http://localhost:3005`.
-5. Prueba con los archivos de `src/tests/` (extensión REST Client de VS Code).
+5. Comprueba `http://localhost:3005/health` para verificar también la conexión a PostgreSQL.
 
-> En una PC de la universidad, si no conecta: abre Neon → SQL Editor, pega `sql/inserts.sql` y ejecuta **Run**.
+> **Cuidado:** `npm run migrate` ejecuta `sequelize.sync({ force: true })`; elimina y vuelve a crear las tablas. No lo ejecutes contra una base con datos que quieras conservar. Además, `sql/inserts.sql` no representa actualmente todo el esquema de la aplicación; no lo uses como instalación completa de una base vacía.
 
 ## Despliegue en Vercel
 
-1. Vercel → **Add New → Project** → importar este repositorio (Vercel detecta Express).
-2. **Environment Variables**: `DATABASE_URL` = cadena de Neon.
-3. **Deploy**. Cada `git push` a `main` vuelve a desplegar.
+La aplicación Express exportada desde el `app.js` de la raíz es la entrada que Vercel detecta y ejecuta como una Function. No hace falta agregar `vercel.json` ni desplegar `index.js`: ese archivo es el servidor para ejecución local y llama a `app.listen()`.
+
+1. **Prepara Neon.**
+   - Usa la base de datos correcta para el entorno (producción o pruebas) y conserva su cadena de conexión.
+   - Asegúrate de que el esquema y los datos necesarios existan **antes** de probar las rutas. Vercel no ejecuta `npm run migrate` automáticamente.
+   - Para una base existente a la que solo le falten las claves foráneas de HU-3, ejecuta `sql/relaciones-trabajos.sql` en Neon → **SQL Editor**. Requiere que ya existan las tablas indicadas en el encabezado del archivo; si quedan referencias a IDs inexistentes, corrige esas filas primero.
+2. **Importa el repositorio.** En Vercel, **Add New → Project**, importa `ionuser13/congreso-academic-full-stack` y selecciona la rama que quieras desplegar.
+3. **Revisa la configuración del proyecto.**
+   - Framework Preset: Express (o la detección automática).
+   - Root Directory: `.` si el proyecto está en la raíz del repositorio.
+   - No configures un Output Directory ni un Build Command personalizado; Vercel puede instalar las dependencias desde `package.json`.
+   - Usa Node.js 20.12 o posterior, según `engines` en `package.json`.
+4. **Configura la variable de entorno.** En **Settings → Environment Variables**, agrega `DATABASE_URL` con la cadena de Neon. Selecciona **Production** y también **Preview** si usarás despliegues de prueba; agrega **Development** solo si vas a usar `vercel dev`. No pegues la URL en el código, en Git ni en el frontend.
+5. **Despliega.** Pulsa **Deploy**. Al cambiar una variable de entorno, vuelve a desplegar para que el nuevo deployment la reciba. Los `push` a la rama conectada generan deployments automáticamente.
+6. **Verifica la API.** Con la URL asignada por Vercel, prueba:
+   - `GET https://<tu-dominio>/` → confirma que la aplicación responde; **no** comprueba la base de datos.
+   - `GET https://<tu-dominio>/health` → debe devolver `200` y `{"status":"ok","database":"connected"}`. Si devuelve `503`, revisa `DATABASE_URL`, la conectividad de Neon y los Runtime Logs en Vercel.
+   - Luego prueba una ruta real, por ejemplo `GET https://<tu-dominio>/ediciones`, y las rutas de `/usuarios` o `/trabajos` según corresponda.
+7. **Conecta el frontend.** Configura en el proyecto frontend su variable pública de URL base para que apunte al dominio de esta API (no a `localhost`). El nombre exacto depende de cómo el frontend lea su configuración. Vuelve a desplegar el frontend después de cambiarla.
+
+Según la [guía oficial de Express en Vercel](https://vercel.com/docs/frameworks/backend/express), la aplicación se despliega como una Vercel Function. Por eso, que Vercel muestre el deployment como **Ready** o que `/` responda no garantiza que la base de datos esté conectada; usa `/health` para distinguirlo.
+
+### Problemas frecuentes en Vercel
+
+| Síntoma | Qué revisar |
+|---|---|
+| `/` funciona, pero las rutas de datos fallan | Prueba `/health`; revisa `DATABASE_URL`, que las tablas existan y los Runtime Logs. |
+| `DATABASE_URL` aparece como indefinida | Está agregada al entorno equivocado (Production/Preview) o falta un nuevo deployment. |
+| Error de relación/tabla inexistente | El esquema no se crea al desplegar. Aplica la migración adecuada en Neon; no uses `npm run migrate` en una base con datos que quieras conservar. |
+| El frontend da error de red | Verifica que use el dominio HTTPS de la API desplegada, la ruta correcta y no una URL local. |
+| Vercel no detecta Express | Confirma que `app.js` y `package.json` estén en el Root Directory del proyecto y que `app.js` exporte la aplicación Express. |
 
 ## Endpoints
 

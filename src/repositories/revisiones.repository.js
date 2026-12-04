@@ -1,5 +1,6 @@
-import sequelize from '../config/database.js';
+// src/repositories/revisiones.repository.js
 import { Op } from 'sequelize';
+import sequelize from '../config/database.js';
 import { Revision, Usuario, LineaInteres } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
 

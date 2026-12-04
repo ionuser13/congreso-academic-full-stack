@@ -7,6 +7,12 @@ export class ErrorApi extends Error {
     this.codigo = codigo;
     this.extra = extra;
   }
+  static validacion(campos) {
+  return new ErrorApi(422, 'VALIDACION', 'Revise los campos indicados', { campos });
+  }
+  static conflictoVersion() {
+    return new ErrorApi(409, 'VERSION_DESACTUALIZADA', 'El trabajo cambió en otra sesión. Recargue la página.');
+  }
 }
 
 export const sendError = (error, resp) => {
@@ -21,3 +27,5 @@ export const sendError = (error, resp) => {
   console.log(error);
   return resp.status(500).json({ success: false, codigo: 'ERROR_SERVIDOR', message: 'Ocurrió un error en el servidor.' });
 }
+
+
