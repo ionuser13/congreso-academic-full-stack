@@ -1,0 +1,61 @@
+### HU-5 — Evaluaciones de revisión
+@base = http://localhost:3005
+
+### Evaluaciones de un revisor (Luis, id 2) → 200
+GET {{base}}/evaluaciones?revisorId=2
+
+### Evaluaciones entregadas de un trabajo (alimenta el consolidado del comité) → 200
+GET {{base}}/evaluaciones?trabajoId=1&estado=enviada
+
+### Una evaluación (incluye el promedio ponderado calculado por el servidor) → 200
+GET {{base}}/evaluaciones/1
+
+### Revisión sin evaluación todavía → 404
+GET {{base}}/evaluaciones/999
+
+### Guardar borrador de la revisión 6 (puntajes parciales permitidos) → 200
+PUT {{base}}/evaluaciones/6
+Content-Type: application/json
+
+{
+  "revisorId": 2,
+  "trabajoId": 10,
+  "puntajes": { "301": 16, "302": 15 },
+  "comentariosAutor": "Borrador: falta revisar la metodología."
+}
+
+### Enviar vacío → 400 con el detalle de cada campo
+POST {{base}}/evaluaciones/6/enviar
+Content-Type: application/json
+
+{ "revisorId": 2, "trabajoId": 10 }
+
+### Enviar completo → 201 (ponderado 16.4)
+POST {{base}}/evaluaciones/6/enviar
+Content-Type: application/json
+
+{
+  "revisorId": 2,
+  "trabajoId": 10,
+  "puntajes": { "301": 16, "302": 15, "303": 18, "304": 17 },
+  "recomendacion": "Aceptar con observaciones",
+  "comentariosAutor": "Buen trabajo; ampliar la validación."
+}
+
+### Enviarla otra vez → 409 (ya no admite cambios)
+POST {{base}}/evaluaciones/6/enviar
+Content-Type: application/json
+
+{
+  "revisorId": 2,
+  "trabajoId": 10,
+  "puntajes": { "301": 10, "302": 10, "303": 10, "304": 10 },
+  "recomendacion": "Rechazar",
+  "comentariosAutor": "Intento de cambio."
+}
+
+### Otro revisor intenta tocar la revisión 6 → 403
+PUT {{base}}/evaluaciones/6
+Content-Type: application/json
+
+{ "revisorId": 6, "trabajoId": 10, "puntajes": { "301": 5 } }

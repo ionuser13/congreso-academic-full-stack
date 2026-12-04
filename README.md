@@ -99,7 +99,19 @@ Según la [guía oficial de Express en Vercel](https://vercel.com/docs/framework
 
 Errores: `{ "success": false, "codigo": "CORREO_DUPLICADO", "message": "…", "errores": { campo: mensaje } }`
 
-### HU-2 a HU-6
+### HU-5 — Revisión y dictamen
+
+| Verbo | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| GET | `/evaluaciones?revisorId=&trabajoId=&estado=` | Lista evaluaciones (bandeja del revisor y consolidado del comité) | 200 · 400 |
+| GET | `/evaluaciones/:revisionId` | Una evaluación, con el promedio ponderado | 200 · 404 |
+| PUT | `/evaluaciones/:revisionId` | Guarda el borrador (puntajes parciales permitidos) | 200 · 400 · 403 · 409 |
+| POST | `/evaluaciones/:revisionId/enviar` | Envío definitivo (valida los 4 criterios, recomendación y comentarios) | 201 · 400 · 403 · 409 |
+| GET | `/decisiones/:trabajoId` | Decisión final del comité | 200 · 404 |
+| PUT | `/decisiones/:trabajoId` | Guarda la decisión sin publicar | 200 · 400 · 409 |
+| POST | `/decisiones/:trabajoId/publicar` | Publica la decisión (no se puede deshacer) | 201 · 400 · 409 |
+
+### HU-2, HU-3, HU-4 y HU-6
 _Cada integrante agrega aquí la tabla de sus endpoints._
 
 ## Cómo agregar tu historia (HU-2 a HU-6)
