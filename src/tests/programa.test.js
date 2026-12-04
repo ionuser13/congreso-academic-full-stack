@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {datosSesion,validarPrograma,horario} from '../services/programaReglas.js';
+const ejes=[{id:1}];const s={nombre:'Sesión',ejeId:1,fecha:'2026-12-04',horaInicio:'09:00',horaFin:'10:00',sala:'A-101',moderador:'Moderador',trabajoIds:[]};const ts=[{id:1,autorPrincipalId:5},{id:2,autorPrincipalId:5},{id:3,autorPrincipalId:6,coautorIds:[5]},{id:4,autorPrincipalId:8}];
+test('sesión válida',()=>assert.equal(datosSesion(s,ejes).nombre,s.nombre));
+for(const [k,v] of [['fecha','2026-02-30'],['horaInicio','25:00'],['horaFin','09:10'],['ejeId',2],['nombre',' '],['moderador',null]])test(`rechaza ${k} inválido`,()=>assert.throws(()=>datosSesion({...s,[k]:v},ejes)));
+test('horario de segunda ponencia',()=>assert.deepEqual(horario(s,1),{inicio:'09:20',fin:'09:40'}));
+test('solapamiento sala',()=>assert.throws(()=>validarPrograma([s,{...s,sala:'a-101'}],ts)));
+test('sesiones consecutivas',()=>validarPrograma([s,{...s,horaInicio:'10:00',horaFin:'11:00'}],ts));
+test('capacidad',()=>assert.throws(()=>validarPrograma([{...s,trabajoIds:[1,2,3,4]}],ts)));
+test('trabajo no aceptado',()=>assert.throws(()=>validarPrograma([{...s,trabajoIds:[99]}],ts)));
+test('duplicado',()=>assert.throws(()=>validarPrograma([{...s,trabajoIds:[1,1]}],ts)));
+test('autor simultáneo',()=>assert.throws(()=>validarPrograma([{...s,trabajoIds:[1]},{...s,sala:'B-201',trabajoIds:[2]}],ts)));
+test('coautor simultáneo',()=>assert.throws(()=>validarPrograma([{...s,trabajoIds:[1]},{...s,sala:'B-201',trabajoIds:[3]}],ts)));
+test('autores distintos',()=>validarPrograma([{...s,trabajoIds:[1]},{...s,sala:'B-201',trabajoIds:[4]}],ts));
+test('reordenamiento puede crear choque',()=>{const a={...s,trabajoIds:[4,1]},b={...s,sala:'B-201',trabajoIds:[2]};validarPrograma([a,b],ts);assert.throws(()=>validarPrograma([{...a,trabajoIds:[1,4]},b],ts));});
