@@ -1,0 +1,439 @@
+[
+  {
+    "revisionId": 1,
+    "trabajoId": 1,
+    "revisorId": 2,
+    "puntajes": {
+      "301": 16,
+      "302": 15,
+      "303": 18,
+      "304": 17
+    },
+    "comentariosCriterios": {
+      "301": "La propuesta adapta métricas conocidas a un contexto universitario.",
+      "302": "El tamaño de la muestra de repositorios debería justificarse.",
+      "303": "Buena estructura y tablas legibles.",
+      "304": "Aplicable a los cursos de proyectos de la carrera."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "El trabajo es sólido en su exposición. Recomiendo justificar la selección de repositorios y añadir una comparación con una línea base sin refactorización.",
+    "notasComite": "Puede aceptarse si los autores atienden la observación metodológica antes de la versión final.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 3,
+    "trabajoId": 1,
+    "revisorId": 11,
+    "puntajes": {
+      "301": 17,
+      "302": 16,
+      "303": 17,
+      "304": 18
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Trabajo bien fundamentado; conviene ampliar la discusión de los resultados.",
+    "notasComite": "Sin observaciones adicionales.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 4,
+    "trabajoId": 2,
+    "revisorId": 2,
+    "puntajes": {
+      "301": 14,
+      "302": 13,
+      "303": 16,
+      "304": 15
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Reforzar el análisis estadístico y explicar cómo se midió la tasa de defectos.",
+    "notasComite": "Aceptar si se incorpora el análisis solicitado.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 5,
+    "trabajoId": 2,
+    "revisorId": 9,
+    "puntajes": {
+      "301": 16,
+      "302": 17,
+      "303": 15,
+      "304": 16
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Diseño y análisis coherentes con los objetivos.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Estudio claro y bien ejecutado; incluir las limitaciones del muestreo.",
+    "notasComite": "Recomendable para presentación oral.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 7,
+    "trabajoId": 3,
+    "revisorId": 6,
+    "puntajes": {
+      "301": 12,
+      "302": 11,
+      "303": 14,
+      "304": 12
+    },
+    "comentariosCriterios": {
+      "301": "El aporte frente a la literatura no queda claro.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "La pertinencia para el eje es débil."
+    },
+    "recomendacion": "Rechazar",
+    "comentariosAutor": "La propuesta carece de una evaluación empírica que sustente las conclusiones.",
+    "notasComite": "Se sugiere rechazar y alentar un reenvío con resultados medidos.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 8,
+    "trabajoId": 3,
+    "revisorId": 7,
+    "puntajes": {
+      "301": 13,
+      "302": 12,
+      "303": 15,
+      "304": 14
+    },
+    "comentariosCriterios": {
+      "301": "El aporte frente a la literatura no queda claro.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Precisar los criterios de evaluación de la arquitectura y los casos de prueba.",
+    "notasComite": "Solo podría aceptarse con una revisión mayor.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 10,
+    "trabajoId": 4,
+    "revisorId": 2,
+    "puntajes": {
+      "301": 18,
+      "302": 17,
+      "303": 17,
+      "304": 18
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Diseño y análisis coherentes con los objetivos.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Trabajo sobresaliente; solo se sugiere ampliar la sección de trabajos relacionados.",
+    "notasComite": "Candidato a presentación destacada.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 11,
+    "trabajoId": 4,
+    "revisorId": 6,
+    "puntajes": {
+      "301": 17,
+      "302": 16,
+      "303": 18,
+      "304": 17
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Redacción clara y resultados convincentes.",
+    "notasComite": "Sin observaciones.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 13,
+    "trabajoId": 5,
+    "revisorId": 2,
+    "puntajes": {
+      "301": 15,
+      "302": 16,
+      "303": 14,
+      "304": 15
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Mejorar la presentación de las figuras y detallar el tratamiento de los datos.",
+    "notasComite": "Aceptar si se atienden las observaciones de forma.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 14,
+    "trabajoId": 5,
+    "revisorId": 10,
+    "puntajes": {
+      "301": 16,
+      "302": 15,
+      "303": 16,
+      "304": 17
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Buen planteamiento del problema; conviene discutir las limitaciones.",
+    "notasComite": "Puede aceptarse sin cambios mayores.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 16,
+    "trabajoId": 8,
+    "revisorId": 8,
+    "puntajes": {
+      "301": 17,
+      "302": 18,
+      "303": 16,
+      "304": 17
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Diseño y análisis coherentes con los objetivos.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Rigor metodológico destacable; ampliar la discusión final.",
+    "notasComite": "Sin observaciones.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 17,
+    "trabajoId": 8,
+    "revisorId": 6,
+    "puntajes": {
+      "301": 15,
+      "302": 15,
+      "303": 17,
+      "304": 16
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Precisar el periodo de los datos y la política de privacidad aplicada.",
+    "notasComite": "Aceptar con ajustes menores.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 18,
+    "trabajoId": 8,
+    "revisorId": 7,
+    "puntajes": {
+      "301": 18,
+      "302": 17,
+      "303": 18,
+      "304": 18
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Diseño y análisis coherentes con los objetivos.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Trabajo muy completo y bien escrito.",
+    "notasComite": "Recomendado.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 19,
+    "trabajoId": 9,
+    "revisorId": 6,
+    "puntajes": {
+      "301": 10,
+      "302": 9,
+      "303": 12,
+      "304": 11
+    },
+    "comentariosCriterios": {
+      "301": "El aporte frente a la literatura no queda claro.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "La estructura dificulta seguir el argumento.",
+      "304": "La pertinencia para el eje es débil."
+    },
+    "recomendacion": "Rechazar",
+    "comentariosAutor": "El diseño no permite sostener las conclusiones; falta una comparación con una línea base.",
+    "notasComite": "Se recomienda rechazar en esta edición.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 20,
+    "trabajoId": 9,
+    "revisorId": 8,
+    "puntajes": {
+      "301": 12,
+      "302": 10,
+      "303": 13,
+      "304": 12
+    },
+    "comentariosCriterios": {
+      "301": "El aporte frente a la literatura no queda claro.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "La estructura dificulta seguir el argumento.",
+      "304": "La pertinencia para el eje es débil."
+    },
+    "recomendacion": "Rechazar",
+    "comentariosAutor": "La validación es insuficiente y el alcance es limitado.",
+    "notasComite": "De acuerdo con rechazar.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 21,
+    "trabajoId": 9,
+    "revisorId": 12,
+    "puntajes": {
+      "301": 13,
+      "302": 12,
+      "303": 14,
+      "304": 13
+    },
+    "comentariosCriterios": {
+      "301": "El aporte frente a la literatura no queda claro.",
+      "302": "Falta validación y control de sesgos en el análisis.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "La pertinencia para el eje es débil."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Reformular la sección de resultados y justificar la muestra.",
+    "notasComite": "Podría aceptarse solo con una reformulación profunda.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 24,
+    "trabajoId": 11,
+    "revisorId": 2,
+    "puntajes": {
+      "301": 16,
+      "302": 16,
+      "303": 17,
+      "304": 15
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción ordenada y figuras legibles.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Aporte claro; añadir una comparación con soluciones existentes.",
+    "notasComite": "Puede aceptarse.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 25,
+    "trabajoId": 11,
+    "revisorId": 7,
+    "puntajes": {
+      "301": 14,
+      "302": 15,
+      "303": 16,
+      "304": 14
+    },
+    "comentariosCriterios": {
+      "301": "Aporte razonable; conviene contrastarlo mejor con la literatura.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Pertinente, pero el alcance práctico es limitado."
+    },
+    "recomendacion": "Aceptar con observaciones",
+    "comentariosAutor": "Aclarar el alcance de las pruebas y ampliar el análisis de costos.",
+    "notasComite": "Aceptar con observaciones menores.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  },
+  {
+    "revisionId": 26,
+    "trabajoId": 11,
+    "revisorId": 8,
+    "puntajes": {
+      "301": 17,
+      "302": 16,
+      "303": 16,
+      "304": 17
+    },
+    "comentariosCriterios": {
+      "301": "Aporte claro frente a trabajos previos del área.",
+      "302": "Falta justificar algunas decisiones metodológicas.",
+      "303": "Redacción comprensible; mejorar la leyenda de las figuras.",
+      "304": "Aplicable al eje temático y de utilidad práctica."
+    },
+    "recomendacion": "Aceptar",
+    "comentariosAutor": "Trabajo sólido y bien estructurado.",
+    "notasComite": "Sin observaciones adicionales.",
+    "estado": "enviada",
+    "fechaEnvio": null,
+    "borradorGuardado": null
+  }
+]

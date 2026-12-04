@@ -10,6 +10,12 @@ import recuperacionRouter from './src/routes/recuperacion.routes.js'
 
 // HU-3: ENVIO TRABAJOS
 import trabajosRouter from './src/routes/trabajos.routes.js'
+// HU-4 — Asignación de revisiones
+import revisionesRouter from './src/routes/revisiones.routes.js'
+
+// HU-5 — Revisión y dictamen
+import evaluacionesRouter from './src/routes/evaluaciones.routes.js'
+import decisionesRouter from './src/routes/decisiones.routes.js'
 
 const app = express();
 app.use(bodyParser.json());
@@ -29,5 +35,13 @@ app.use('/ediciones', edicionesRouter); // <-- Registramos el router
 
 //HU-3
 app.use('/trabajos', trabajosRouter);
+// HU-4
+app.use('/revisiones', revisionesRouter);
+
+// HU-5
+app.use('/evaluaciones', evaluacionesRouter);
+app.use('/decisiones', decisionesRouter);
+
+// HU-3 y HU-6: cada integrante agrega aquí su router.
 
 export default app;

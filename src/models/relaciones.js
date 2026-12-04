@@ -12,6 +12,9 @@ import Usuario from './usuario.js';
 import LineaInteres from './lineaInteres.js';
 import InvitacionComite from './invitacionComite.js';
 import TokenRecuperacion from './tokenRecuperacion.js';
+import Evaluacion from './evaluacion.js';
+import DecisionFinal from './decisionFinal.js';
+import Revision from './revision.js';
 
 import Trabajo from './Trabajo.js';
 import Coautor from './Coautor.js';
@@ -90,6 +93,29 @@ Coautor.belongsTo(Trabajo, { foreignKey: { name: 'trabajoId', allowNull: false }
 Usuario.hasMany(Coautor, { foreignKey: 'usuarioId' });
 Coautor.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 
+// ----------- HU-5 — Revisión y dictamen -----------
+// usuarios 1 ----> N evaluaciones   (un revisor entrega varias evaluaciones)
+// evaluaciones.revisionId / trabajoId y decisiones_finales.trabajoId apuntan a
+// HU-4 (revisiones) y HU-3 (trabajos); se les agrega la FK cuando existan.
+Usuario.hasMany(Evaluacion, { foreignKey: 'revisorId', as: 'evaluaciones' });
+Evaluacion.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
+
+// ----------- HU-4 — Asignación de revisiones -----------
+// usuarios 1 ----> N revisiones   (un revisor tiene varias asignaciones)
+Usuario.hasMany(Revision, { foreignKey: 'revisorId', as: 'revisiones', onDelete: 'CASCADE' });
+Revision.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
+
+// Una revisión retirada puede tener su reemplazo (reasignación).
+Revision.belongsTo(Revision, { foreignKey: 'reemplazaA', as: 'reemplazada' });
+
+// revisiones.trabajoId apunta a HU-3 (tabla trabajos). Cuando ese modelo
+// esté en dev, se descomenta aquí — el servicio ya lo usa si existe:
+//   Trabajo.hasMany(Revision, { foreignKey: 'trabajoId', as: 'revisiones', onDelete: 'CASCADE' });
+//   Revision.belongsTo(Trabajo, { foreignKey: 'trabajoId', as: 'trabajo' });
+
+// evaluaciones.revisionId (HU-5) apunta a esta tabla:
+Revision.hasOne(Evaluacion, { foreignKey: 'revisionId', as: 'evaluacion' });
+Evaluacion.belongsTo(Revision, { foreignKey: 'revisionId', as: 'revision' });
 
 export {
   Edicion,
@@ -103,4 +129,7 @@ export {
   TokenRecuperacion,
   Trabajo,
   Coautor,
+  Evaluacion,
+  DecisionFinal,
+  Revision,
 };
