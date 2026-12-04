@@ -16,9 +16,13 @@ async function main() {
 
       const PORT = process.env.PORT || 3005;
 
-      app.listen(PORT, () => {
+      app.listen(PORT, (err) => {
+        if (err) {
+          console.error('No se pudo iniciar el servidor:', err.message);
+          process.exit(1);
+        }
         console.log('Aplicación ejecutándose en el puerto ' + PORT);
-      })
+        });
   } catch (error) {
     console.log(error)
   }

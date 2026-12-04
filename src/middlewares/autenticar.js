@@ -1,6 +1,3 @@
-// src/middlewares/autenticar.js
-import jwt from 'jsonwebtoken';
-
 const noAutenticado = (res, mensaje) => res.status(401).json({ error: 'NO_AUTENTICADO', mensaje });
 
 export function autenticar(req, res, next) {

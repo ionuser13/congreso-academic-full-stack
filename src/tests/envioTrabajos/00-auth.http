@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:3005
+@idA = 1
+@idRevisor = 2
+
+### 1. Con id válido → 200
+GET {{baseUrl}}/trabajos/catalogos
+X-Usuario-Id: {{idA}}
+
+### 2. Sin header → 401 NO_AUTENTICADO
+GET {{baseUrl}}/trabajos
+
+### 3. Id no numérico → 401 NO_AUTENTICADO
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: abc
+
+### 4. Id negativo → 401 NO_AUTENTICADO
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: -5
+
+### 5. Id que no existe en la BD → 401 NO_AUTENTICADO
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: 99999
+
+### 6. Revisor → 403 SIN_PERMISO
+GET {{baseUrl}}/trabajos
+X-Usuario-Id: {{idRevisor}}

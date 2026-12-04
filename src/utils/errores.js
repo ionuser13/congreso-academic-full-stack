@@ -8,7 +8,7 @@ export class ErrorApi extends Error {
     this.extra = extra;
   }
   static validacion(campos) {
-  return new ErrorApi(400, 'VALIDACION', 'Error de validación', { campos });
+  return new ErrorApi(422, 'VALIDACION', 'Revise los campos indicados', { campos });
   }
   static conflictoVersion() {
     return new ErrorApi(409, 'VERSION_DESACTUALIZADA', 'El trabajo cambió en otra sesión. Recargue la página.');

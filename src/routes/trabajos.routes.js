@@ -17,7 +17,7 @@ router.post('/:codigo/enviar', c.enviar);
 
 router.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
   if (err instanceof ErrorApi) {
-    return res.status(err.status).json({ error: err.codigo, mensaje: err.message, campos: err.campos });
+    return res.status(err.status).json({ error: err.codigo, mensaje: err.message, campos: err.extra?.campos });
   }
   if (err.name === 'SequelizeUniqueConstraintError') {
     return res.status(409).json({ error: 'CONFLICTO', mensaje: 'Ya existe un registro con esos datos.' });

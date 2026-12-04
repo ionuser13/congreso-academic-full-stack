@@ -36,7 +36,7 @@ export function trabajoDTO(t) {
 export function catalogosDTO({ edicion, fechas, ejes, tipos, criterios }) {
   const porClave = Object.fromEntries(fechas.map((f) => [f.claveEtapa, combinar(f.fecha, f.hora)]));
   return {
-    edicion: { id: edicion.id, nombre: edicion.nombre, anio: edicion.anio },
+    edicion: { id: edicion.id, nombre: edicion.nombre, anio: edicion.año ?? edicion.anio },
     etapa: edicion.estado,
     fechas: {
       cierre: porClave.recepcion ?? aIsoLima(edicion.fechaCierreRecepcion),

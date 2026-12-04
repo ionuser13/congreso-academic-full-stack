@@ -7,6 +7,8 @@ import { norm, limpiarDatos, validarParcial, validarCompleto, validarCoautores }
 import { estadoVisible } from '../utils/estadoTrabajo.js';
 import { trabajoDTO, catalogosDTO } from '../utils/trabajoDto.js';
 
+
+
 async function cargarContexto() {
   const ctx = await obtenerEdicionActual();
   return {
@@ -89,7 +91,7 @@ export async function crearBorrador(usuario, cuerpo = {}) {
   const datos = limpiarDatos(cuerpo);
   const campos = validarParcial(datos, ctx.cat, { exigirTitulo: true });
   if (Object.keys(campos).length) throw ErrorApi.validacion(campos);
-
+  const anio = ctx.edicion.año ?? ctx.edicion.anio ?? new Date().getFullYear();
   const codigo = await repo.crearConCodigo(
     {
       ...datos,
@@ -98,7 +100,7 @@ export async function crearBorrador(usuario, cuerpo = {}) {
       correspondenciaCorreo: norm(usuario.correo),
       estado: 'borrador',
     },
-    ctx.edicion.anio,
+    anio,
   );
   return armarDetalle(await cargarVisible(codigo, usuario), usuario, ctx);
 }
