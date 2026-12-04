@@ -19,7 +19,7 @@ import {
   fechasLimiteIniciales,
   criteriosEvaluacionIniciales,
 } from './semilla/edicionSemilla.js';
-import {sembrarTrabajos} from './trabajosSemilla.js';
+import {sembrarTrabajos} from './sembrarTrabajos.js';
 
 const leerJson = (archivo) =>
   JSON.parse(readFileSync(new URL(`./semilla/${archivo}`, import.meta.url), 'utf8'));

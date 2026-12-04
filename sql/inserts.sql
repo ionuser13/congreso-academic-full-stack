@@ -240,6 +240,5 @@ FROM (VALUES
 ) AS v(trabajo, nombre, correo, institucion, posicion)
 ON CONFLICT ("trabajoId", correo) DO NOTHING;
 
--- ============ Secuencias ============
 SELECT setval(pg_get_serial_sequence('"trabajos"','id'),  (SELECT MAX(id) FROM trabajos));
 SELECT setval(pg_get_serial_sequence('"coautores"','id'), (SELECT MAX(id) FROM coautores));
