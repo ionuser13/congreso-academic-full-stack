@@ -212,6 +212,35 @@ const resumenTrabajos = async () => {
   return resumen;
 }
 
+// Trabajos recibidos, para el listado de la vista 4.1.
+const trabajosRecibidos = async () => {
+  const trabajos = await repository.trabajosRecibidos();
+  if (!trabajos) {
+    if (!modeloTrabajo())
+      throw new ErrorApi(503, 'HU3_PENDIENTE',
+        'La tabla de trabajos (HU-3) todavía no está integrada.');
+    throw new ErrorApi(500, 'ERROR_SERVIDOR', 'No se pudo obtener los trabajos.');
+  }
+
+  return trabajos.map((t) => ({
+    id: t.id,
+    codigo: t.codigo,
+    titulo: t.titulo,
+    estado: t.estado,
+    ejeId: t.ejeId,
+    tipoId: t.tipoId,
+    autorPrincipal: t.autorPrincipal
+      ? {
+          id: t.autorPrincipal.id,
+          nombres: t.autorPrincipal.nombres,
+          apellidos: t.autorPrincipal.apellidos,
+          correo: t.autorPrincipal.correo,
+          institucion: t.autorPrincipal.institucion
+        }
+      : null
+  }));
+}
+
 // ---------------------------------------------------------------------------
 // Asignación
 // ---------------------------------------------------------------------------
@@ -368,7 +397,7 @@ const retirar = async (idUrl, { motivo, revisorReemplazoId = null, fechaLimite =
 }
 
 const service = {
-  listar, obtener, seguimiento, cargaRevisores, resumenTrabajos,
+  listar, obtener, seguimiento, cargaRevisores, resumenTrabajos, trabajosRecibidos,
   candidatosPara, asignar, retirar,
   detectarConflicto, fechaReferencia
 }

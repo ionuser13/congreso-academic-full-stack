@@ -85,8 +85,18 @@ const retirar = async (req, resp) => {
   }
 }
 
+// Vista 4.1 — listado de trabajos ya enviados.
+const trabajosRecibidos = async (req, resp) => {
+  try {
+    const respuesta = await service.trabajosRecibidos();
+    return resp.status(200).json(respuesta);
+  } catch (error) {
+    return sendError(error, resp);
+  }
+}
+
 const controller = {
-  findAll, findOne, seguimiento, cargaRevisores, resumenTrabajos,
+  findAll, findOne, seguimiento, cargaRevisores, resumenTrabajos, trabajosRecibidos,
   candidatos, create, retirar
 }
 

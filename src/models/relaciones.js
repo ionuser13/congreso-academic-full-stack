@@ -108,10 +108,11 @@ Revision.belongsTo(Usuario, { foreignKey: 'revisorId', as: 'revisor' });
 // Una revisión retirada puede tener su reemplazo (reasignación).
 Revision.belongsTo(Revision, { foreignKey: 'reemplazaA', as: 'reemplazada' });
 
-// revisiones.trabajoId apunta a HU-3 (tabla trabajos). Cuando ese modelo
-// esté en dev, se descomenta aquí — el servicio ya lo usa si existe:
-//   Trabajo.hasMany(Revision, { foreignKey: 'trabajoId', as: 'revisiones', onDelete: 'CASCADE' });
-//   Revision.belongsTo(Trabajo, { foreignKey: 'trabajoId', as: 'trabajo' });
+// revisiones.trabajoId apunta a HU-3 (tabla trabajos). Ya que el modelo
+// Trabajo está en dev, la relación queda declarada: antes trabajoId era un
+// entero suelto y ahora es clave foránea de verdad.
+Trabajo.hasMany(Revision, { foreignKey: 'trabajoId', as: 'revisiones', onDelete: 'CASCADE' });
+Revision.belongsTo(Trabajo, { foreignKey: 'trabajoId', as: 'trabajo' });
 
 // evaluaciones.revisionId (HU-5) apunta a esta tabla:
 Revision.hasOne(Evaluacion, { foreignKey: 'revisionId', as: 'evaluacion' });

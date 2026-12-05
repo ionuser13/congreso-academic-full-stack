@@ -7,6 +7,7 @@ const router = express.Router();
 router.get('/seguimiento', controller.seguimiento);              // vista 4.4
 router.get('/carga-revisores', controller.cargaRevisores);       // vista 4.3
 router.get('/resumen-trabajos', controller.resumenTrabajos);     // vista 4.1
+router.get('/trabajos', controller.trabajosRecibidos);           // vista 4.1
 router.get('/candidatos/:trabajoId', controller.candidatos);     // modal 4.2
 
 router.get('/', controller.findAll);        // ?trabajoId= &revisorId= &estado=
