@@ -14,6 +14,7 @@ import {
   Evaluacion,
   Programa,
   Sesion,
+  Asignacion,
 } from '../models/relaciones.js';
 import { cifrarContrasena } from '../utils/cifrado.js';
 import {
