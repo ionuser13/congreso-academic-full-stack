@@ -127,7 +127,7 @@ _Cada integrante agrega aquí la tabla de sus endpoints._
 | PUT | `/programa/:edicionId/sesiones/:sesionId/trabajos` | Asignar o reordenar (trabajoIds, ordenAnterior) | 200 · 400 · 401 · 403 · 404 · 409 |
 | POST | `/programa/:edicionId/publicar` | Publicar programa | 200 · 401 · 403 · 404 · 409 |
 
-Las rutas privadas actuales usan `x-usuario-id`; esta identificación no equivale a autenticación segura. Las sesiones semilla quedan sin asignaciones y sin publicar. Las asignaciones requieren dictámenes aceptados y publicados.
+Las rutas privadas actuales usan `x-usuario-id`; esta identificación no equivale a autenticación segura. Las 4 sesiones semilla vienen publicadas; el trabajo 9, el único aceptado, está asignado a la sesión del eje 103. Las asignaciones requieren dictámenes aceptados y publicados.
 
 ## Cómo agregar tu historia (HU-2 a HU-6)
 
