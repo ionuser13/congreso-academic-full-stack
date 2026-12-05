@@ -12,6 +12,8 @@ import {
   InvitacionComite,
   Revision,
   Evaluacion,
+  Programa,
+  Sesion,
 } from '../models/relaciones.js';
 import { cifrarContrasena } from '../utils/cifrado.js';
 import {
@@ -94,6 +96,11 @@ async function migrate() {
 
     // ----------- HU-5: Evaluaciones (después de HU-4: referencian revisionId) -----------
     await Evaluacion.bulkCreate(evaluaciones, { transaction: t });
+
+    // ----------- HU-6: Programa y sesiones de demostración -----------
+    const programaSemilla = leerJson('programa.json');
+    await Programa.create({ ...programaSemilla.programa, edicionId }, { transaction: t });
+    await Sesion.bulkCreate(programaSemilla.sesiones.map(s => ({ ...s, edicionId })), { transaction: t });
 
     // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
     const tablas = [

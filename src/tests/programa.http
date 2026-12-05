@@ -1,0 +1,77 @@
+# Ejecutar exclusivamente en una base de pruebas aislada.
+# Identificación actual de HU-6: x-usuario-id (no es autenticación segura).
+@base = http://localhost:3005
+@edicion = 1
+@comite = 4
+@autor = 1
+@sesion = 1
+@trabajo = 1
+
+### Comité: 200
+GET {{base}}/programa/{{edicion}}
+x-usuario-id: {{comite}}
+
+### Público: 200
+GET {{base}}/programa/{{edicion}}/publico?ejeId=101
+
+### Autor: 200
+GET {{base}}/programa/{{edicion}}/mi-presentacion
+x-usuario-id: {{autor}}
+
+### Sin identificación: 401
+GET {{base}}/programa/{{edicion}}
+
+### Autor sin permiso de comité: 403
+GET {{base}}/programa/{{edicion}}
+x-usuario-id: {{autor}}
+
+### Crear sesión: 201 (usar fecha/sala libres)
+POST {{base}}/programa/{{edicion}}/sesiones
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"nombre":"Prueba HTTP","ejeId":101,"fecha":"2026-11-06","horaInicio":"09:00","horaFin":"10:00","sala":"Sala HTTP","moderador":"Moderador de prueba"}
+
+### Repetir creación anterior: 409 por solapamiento
+POST {{base}}/programa/{{edicion}}/sesiones
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"nombre":"Prueba solapada","ejeId":101,"fecha":"2026-11-06","horaInicio":"09:20","horaFin":"10:00","sala":"Sala HTTP","moderador":"Moderador de prueba"}
+
+### Fecha inválida: 400
+POST {{base}}/programa/{{edicion}}/sesiones
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"nombre":"Inválida","ejeId":101,"fecha":"2026-02-30","horaInicio":"09:00","horaFin":"10:00","sala":"Sala HTTP","moderador":"Moderador de prueba"}
+
+### Editar: 200; actualizar @sesion al ID creado arriba
+PUT {{base}}/programa/{{edicion}}/sesiones/{{sesion}}
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"nombre":"Prueba editada","ejeId":101,"fecha":"2026-11-06","horaInicio":"10:00","horaFin":"11:00","sala":"Sala HTTP","moderador":"Moderador de prueba"}
+
+### Asignar: 200 solo si @trabajo tiene dictamen aceptado y publicado y la sesión está vacía
+# Elegir ID de trabajos devueltos por GET comité; si no hay, preparar dictamen mediante HU-5.
+PUT {{base}}/programa/{{edicion}}/sesiones/{{sesion}}/trabajos
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"trabajoIds":[{{trabajo}}],"ordenAnterior":[]}
+
+### Lista inválida: 400
+PUT {{base}}/programa/{{edicion}}/sesiones/{{sesion}}/trabajos
+x-usuario-id: {{comite}}
+Content-Type: application/json
+
+{"trabajoIds":["invalido"],"ordenAnterior":[]}
+
+### Publicar: 200 si existe al menos una sesión y el programa es válido
+POST {{base}}/programa/{{edicion}}/publicar
+x-usuario-id: {{comite}}
+
+### Eliminar: 200; solo ID de sesión de prueba
+DELETE {{base}}/programa/{{edicion}}/sesiones/{{sesion}}
+x-usuario-id: {{comite}}
