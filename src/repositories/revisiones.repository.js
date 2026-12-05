@@ -175,6 +175,34 @@ repository.revisores = async () => {
   }
 }
 
+// Trabajos ya enviados, para la vista 4.1 "Trabajos recibidos".
+// El comité necesita la lista completa; GET /trabajos de HU-3 es
+// listarMisTrabajos y solo devuelve los del usuario logueado. Mientras HU-3 no
+// exponga un listado para el comité, HU-4 lo lee de la misma tabla, igual que
+// ya hace trabajoConAutores para detectar el conflicto.
+// Devuelve null si HU-3 todavía no está integrada.
+export const ESTADOS_RECIBIDOS = ['enviado', 'en_revision', 'aceptado', 'rechazado'];
+
+repository.trabajosRecibidos = async () => {
+  const Trabajo = modeloTrabajo();
+  if (!Trabajo) return null;
+  try {
+    return await Trabajo.findAll({
+      attributes: ['id', 'codigo', 'titulo', 'estado', 'ejeId', 'tipoId', 'autorPrincipalId'],
+      where: { estado: { [Op.in]: ESTADOS_RECIBIDOS } },
+      include: [{
+        model: Usuario,
+        as: 'autorPrincipal',
+        attributes: ['id', 'nombres', 'apellidos', 'correo', 'institucion']
+      }],
+      order: [['id', 'ASC']]
+    });
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+}
+
 // Trabajo con su autor principal y sus coautores, para detectar el conflicto.
 // Devuelve null si HU-3 todavía no está integrada.
 repository.trabajoConAutores = async (trabajoId) => {
