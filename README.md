@@ -111,8 +111,23 @@ Errores: `{ "success": false, "codigo": "CORREO_DUPLICADO", "message": "…", "e
 | PUT | `/decisiones/:trabajoId` | Guarda la decisión sin publicar | 200 · 400 · 409 |
 | POST | `/decisiones/:trabajoId/publicar` | Publica la decisión (no se puede deshacer) | 201 · 400 · 409 |
 
-### HU-2, HU-3, HU-4 y HU-6
+### HU-2, HU-3 y HU-4
 _Cada integrante agrega aquí la tabla de sus endpoints._
+
+### HU-6 — Programa del congreso
+
+| Verbo | Ruta | Descripción | Respuestas habituales |
+|---|---|---|---|
+| GET | `/programa/:edicionId` | Consultar comité | 200 · 401 · 403 · 404 |
+| GET | `/programa/:edicionId/publico` | Consultar programa público (fecha, ejeId, sala) | 200 · 404 |
+| GET | `/programa/:edicionId/mi-presentacion` | Consultar presentación personal | 200 · 401 · 403 · 404 |
+| POST | `/programa/:edicionId/sesiones` | Crear sesión | 201 · 400 · 401 · 403 · 409 |
+| PUT | `/programa/:edicionId/sesiones/:sesionId` | Editar sesión | 200 · 400 · 401 · 403 · 404 · 409 |
+| DELETE | `/programa/:edicionId/sesiones/:sesionId` | Eliminar sesión | 200 · 401 · 403 · 404 |
+| PUT | `/programa/:edicionId/sesiones/:sesionId/trabajos` | Asignar o reordenar (trabajoIds, ordenAnterior) | 200 · 400 · 401 · 403 · 404 · 409 |
+| POST | `/programa/:edicionId/publicar` | Publicar programa | 200 · 401 · 403 · 404 · 409 |
+
+Las rutas privadas actuales usan `x-usuario-id`; esta identificación no equivale a autenticación segura. Las 4 sesiones semilla vienen publicadas; el trabajo 9, el único aceptado, está asignado a la sesión del eje 103. Las asignaciones requieren dictámenes aceptados y publicados.
 
 ## Cómo agregar tu historia (HU-2 a HU-6)
 

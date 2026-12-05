@@ -1,0 +1,43 @@
+{
+  "programa": {
+    "publicado": true
+  },
+  "sesiones": [
+    {
+      "ejeId": 101,
+      "nombre": "Inteligencia artificial y datos — demostración",
+      "fecha": "2026-11-05",
+      "horaInicio": "09:00",
+      "horaFin": "10:00",
+      "sala": "Auditorio A",
+      "moderador": "Dra. Ana Salazar"
+    },
+    {
+      "ejeId": 102,
+      "nombre": "Ingeniería de software — demostración",
+      "fecha": "2026-11-05",
+      "horaInicio": "10:00",
+      "horaFin": "11:00",
+      "sala": "Auditorio A",
+      "moderador": "Mg. Luis Ramírez"
+    },
+    {
+      "ejeId": 103,
+      "nombre": "Sesión del eje 103 — demostración",
+      "fecha": "2026-11-05",
+      "horaInicio": "09:00",
+      "horaFin": "10:00",
+      "sala": "Auditorio B",
+      "moderador": "Dr. Moderador Tres"
+    },
+    {
+      "ejeId": 104,
+      "nombre": "Sesión del eje 104 — demostración",
+      "fecha": "2026-11-05",
+      "horaInicio": "10:00",
+      "horaFin": "11:00",
+      "sala": "Auditorio B",
+      "moderador": "Mg. Moderador Cuatro"
+    }
+  ]
+}
