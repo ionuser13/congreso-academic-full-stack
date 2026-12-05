@@ -99,20 +99,21 @@ async function migrate() {
     await Evaluacion.bulkCreate(evaluaciones, { transaction: t });
 
     // ----------- HU-6: Programa y sesiones de demostración -----------
-  await Programa.create({ ...programaSemilla.programa, edicionId }, { transaction: t });
-const sesiones = await Sesion.bulkCreate(
-  programaSemilla.sesiones.map(s => ({ ...s, edicionId })),
-  { transaction: t, returning: true }
-);
-const programaTrabajos = leerJson('programaTrabajos.json');
-await Asignacion.bulkCreate(
-  programaTrabajos.map(a => ({
-    sesionId: sesiones[a.sesion - 1].id,
-    trabajoId: a.trabajoId,
-    orden: a.orden
-  })),
-  { transaction: t }
-);
+    const programaSemilla = leerJson('programa.json');
+    await Programa.create({ ...programaSemilla.programa, edicionId }, { transaction: t });
+    const sesiones = await Sesion.bulkCreate(
+      programaSemilla.sesiones.map(s => ({ ...s, edicionId })),
+      { transaction: t, returning: true }
+    );
+    const programaTrabajos = leerJson('programaTrabajos.json');
+    await Asignacion.bulkCreate(
+      programaTrabajos.map(a => ({
+        sesionId: sesiones[a.sesion - 1].id,
+        trabajoId: a.trabajoId,
+        orden: a.orden
+      })),
+      { transaction: t }
+    );
     // Actualizar secuencias de PostgreSQL tras insertar IDs manuales
     const tablas = [
       'ediciones',
